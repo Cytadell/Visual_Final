@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transplant Waitlist by State</title>
+  <link rel="stylesheet" href="map.css">
+  <script src="assets/d3.v7.min.js" defer></script>
+  <script src="assets/topojson.v1.min.js" defer></script>
+  <script src="assets/map-data.js" defer></script>
+  <script src="map.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <section class="map-panel" aria-labelledby="map-title">
+      <header class="map-header">
+        <h1 id="map-title">Transplant Waitlist by State</h1>
+        <p>All organs, by candidate state of residence</p>
+      </header>
+      <div class="map-viewport">
+        <svg id="state-map" role="group" aria-label="Interactive map of transplant waitlist counts by state"
+          aria-describedby="map-instructions" tabindex="0"></svg>
+        <div class="map-controls" role="group" aria-label="Map zoom controls">
+          <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in" disabled>+</button>
+          <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+          <button id="reset-view" type="button" disabled>Reset</button>
+        </div>
+        <div id="state-tooltip" class="state-tooltip" hidden></div>
+        <p id="map-error" role="status" hidden>The map could not load.</p>
+        <noscript><p>JavaScript is required to view the map.</p></noscript>
+      </div>
+      <footer class="map-footer">
+        <div class="legend" role="group" aria-label="Waitlist size legend">
+          <span>Waitlisted candidates</span>
+          <div class="legend-scale" aria-hidden="true"></div>
+          <div class="legend-labels">
+            <span>0</span>
+            <span id="legend-max"></span>
+          </div>
+        </div>
+        <p id="map-instructions">Drag or use arrow keys to pan. Scroll, pinch, or use + and − to zoom.</p>
+      </footer>
+    </section>
+    <aside class="stats-panel" aria-label="Reserved for statistics"></aside>
+  </main>
+</body>
+</html>
