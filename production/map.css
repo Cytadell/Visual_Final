@@ -5,6 +5,7 @@
   font-family: system-ui, sans-serif;
   font-size: 16px;
   --border: #d4dfd8;
+  --no-data-fill: #cdd5d2;
 }
 
 * {
@@ -36,6 +37,33 @@ body {
 
 .map-header {
   border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.organ-filter {
+  display: grid;
+  gap: 0.25rem;
+  width: min(12rem, 100%);
+  font-size: 0.8rem;
+}
+
+.organ-filter label {
+  font-weight: 600;
+}
+
+.organ-filter select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #839a91;
+  border-radius: 0.35rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
 }
 
 h1 {
@@ -148,6 +176,16 @@ h1 {
   margin: 0.25rem 0;
   border: 1px solid #839a91;
   border-radius: 2px;
+}
+
+#legend-missing::before {
+  content: "";
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0.3rem;
+  border: 1px solid #839a91;
+  background: var(--no-data-fill);
 }
 
 .stats-panel {

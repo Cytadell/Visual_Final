@@ -14,8 +14,16 @@
   <main class="layout">
     <section class="map-panel" aria-labelledby="map-title">
       <header class="map-header">
-        <h1 id="map-title">Transplant Waitlist by State</h1>
-        <p>All organs, by candidate state of residence</p>
+        <div>
+          <h1 id="map-title">Transplant Waitlist by State</h1>
+          <p>By candidate state of residence</p>
+        </div>
+        <div class="organ-filter">
+          <label for="organ-filter">Organ</label>
+          <select id="organ-filter" disabled>
+            <option>All Organs</option>
+          </select>
+        </div>
       </header>
       <div class="map-viewport">
         <svg id="state-map" role="group" aria-label="Interactive map of transplant waitlist counts by state"
@@ -26,7 +34,7 @@
           <button id="reset-view" type="button" disabled>Reset</button>
         </div>
         <div id="state-tooltip" class="state-tooltip" hidden></div>
-        <p id="map-error" role="status" hidden>The map could not load.</p>
+        <p id="map-error" role="status" hidden>The map could not load. Check that the waitlist CSV is available.</p>
         <noscript><p>JavaScript is required to view the map.</p></noscript>
       </div>
       <footer class="map-footer">
@@ -37,6 +45,7 @@
             <span>0</span>
             <span id="legend-max"></span>
           </div>
+          <span id="legend-missing" hidden>No data</span>
         </div>
         <p id="map-instructions">Drag or use arrow keys to pan. Scroll, pinch, or use + and − to zoom.</p>
       </footer>
