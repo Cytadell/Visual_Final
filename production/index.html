@@ -8,6 +8,7 @@
   <script src="assets/d3.v7.min.js" defer></script>
   <script src="assets/topojson.v1.min.js" defer></script>
   <script src="assets/map-data.js" defer></script>
+  <script src="assets/puerto-rico.js" defer></script>
   <script src="map.js" defer></script>
 </head>
 <body>
@@ -26,7 +27,7 @@
         </div>
       </header>
       <div class="map-viewport">
-        <svg id="state-map" role="group" aria-label="Interactive map of transplant waitlist counts by state"
+        <svg id="state-map" role="group" aria-label="Interactive map of transplant waitlist counts and center locations"
           aria-describedby="map-instructions" tabindex="0"></svg>
         <div class="map-controls" role="group" aria-label="Map zoom controls">
           <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in" disabled>+</button>
@@ -47,6 +48,8 @@
           </div>
           <span id="legend-missing" hidden>No data</span>
         </div>
+        <span id="center-legend" hidden>Transplant center</span>
+        <span id="center-error" role="status" hidden>Transplant center locations could not load.</span>
         <p id="map-instructions">Drag or use arrow keys to pan. Scroll, pinch, or use + and − to zoom.</p>
       </footer>
     </section>

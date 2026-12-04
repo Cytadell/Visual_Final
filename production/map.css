@@ -6,6 +6,7 @@
   font-size: 16px;
   --border: #d4dfd8;
   --no-data-fill: #cdd5d2;
+  --center-fill: #a8371d;
 }
 
 * {
@@ -109,6 +110,24 @@ h1 {
   vector-effect: non-scaling-stroke;
 }
 
+.map-inset {
+  fill: #e8f0ef;
+  stroke: #839a91;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-inset-label {
+  fill: #435652;
+  font-size: 13px;
+}
+
+.center-dot {
+  fill: var(--center-fill);
+  stroke: #fff;
+  stroke-width: 0.9px;
+  vector-effect: non-scaling-stroke;
+}
+
 .map-controls {
   position: absolute;
   top: 0.75rem;
@@ -163,6 +182,21 @@ h1 {
 .legend {
   width: min(16rem, 100%);
   font-size: 0.75rem;
+}
+
+#center-legend,
+#center-error {
+  font-size: 0.75rem;
+}
+
+#center-legend::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--center-fill);
 }
 
 .legend-labels {
