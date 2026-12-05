@@ -1,0 +1,1131 @@
+,,,All Organs,Kidney,Liver,Pancreas,Kidney / Pancreas,Heart,Lung,Heart / Lung,Intestine,VCA - abdominal wall,VCA - external male genitalia,VCA - head and neck,VCA - other genitourinary organ,VCA - upper limb,VCA - uterus
+All Patient States,All Removal Reason,,"1,662,056","1,006,319","370,648","20,192","47,161","129,084","80,183","2,666","5,650",16,3,22,4,26,82
+,Deceased Donor Transplant,,"799,602","396,102","213,948","8,944","26,666","90,383","58,740","1,230","3,528",4,2,15,4,17,19
+,Living Donor Transplant,,"162,874","150,717","11,229",9,638,5,211,0,16,0,0,0,0,0,49
+,Deceased Donor Emergency Tx,,267,141,72,17,8,21,6,2,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,589,481,3,86,8,0,1,3,7,0,0,0,0,0,0
+,Patient died during TX procedure,,866,15,660,19,4,101,37,5,25,0,0,0,0,0,0
+,Transplanted in another country,,"1,329","1,239",75,3,8,4,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,"19,958","14,080","4,299",388,287,456,371,17,58,0,0,0,0,2,0
+,"Waiting for KP, will not Accept Isol. Or",,"1,298",539,0,759,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,"3,661",0,0,0,"3,661",0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,95,0,0,0,95,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,"12,253","11,021",0,"1,232",0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,495,288,114,2,34,37,15,4,1,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,717,0,0,717,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,93,93,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,"15,276","10,096","2,912",648,283,789,462,19,62,0,0,3,0,1,1
+,Transferred to another center,,"45,582","34,517","5,926",444,"1,289","2,140","1,132",65,69,0,0,0,0,0,0
+,Died,,"206,002","130,745","45,515","1,178","4,601","13,489","9,006",638,824,5,0,1,0,0,0
+,Other,,"133,588","90,162","25,026","3,651","4,167","6,482","3,517",293,269,2,0,2,0,5,12
+,Condition Improved,,"39,383","5,365","22,662",431,375,"7,682","2,277",203,385,2,0,1,0,0,0
+,Too Sick to Transplant,,"126,269","82,943","29,264","1,182","2,319","6,680","3,445",170,262,3,1,0,0,0,0
+,Transplanted At Another Center,,"91,859","77,775","8,943",482,"2,718",815,963,17,144,0,0,0,0,1,1
+Alabama,All Removal Reason,,"25,303","18,048","4,099",169,566,"1,334",951,63,64,0,0,0,0,0,9
+,Deceased Donor Transplant,,"10,831","5,939","2,885",64,308,876,683,26,43,0,0,0,0,0,7
+,Living Donor Transplant,,"2,260","2,226",29,0,3,0,2,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,13,12,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,11,0,10,0,0,1,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,812,771,21,4,8,3,4,0,1,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,14,3,0,11,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,50,0,0,0,50,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,214,209,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,188,156,12,5,3,8,3,0,1,0,0,0,0,0,0
+,Transferred to another center,,351,292,27,0,5,16,11,0,0,0,0,0,0,0,0
+,Died,,"4,630","3,719",500,9,48,204,119,21,10,0,0,0,0,0,0
+,Other,,"1,636","1,221",205,42,59,57,40,8,2,0,0,0,0,0,2
+,Condition Improved,,335,46,160,5,1,95,22,4,2,0,0,0,0,0,0
+,Too Sick to Transplant,,"1,637","1,290",186,18,22,65,48,4,4,0,0,0,0,0,0
+,Transplanted At Another Center,,"2,311","2,155",64,4,59,9,19,0,1,0,0,0,0,0,0
+Alaska,All Removal Reason,,"1,989","1,181",454,15,52,196,89,2,0,0,0,0,0,0,0
+,
+,Deceased Donor Transplant,,"1,039",522,266,7,28,150,66,0,0,0,0,0,0,0,0
+,Living Donor Transplant,,241,229,11,0,1,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,2,0,0,0,0,2,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,18,13,3,1,0,0,1,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,5,0,0,0,5,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,9,8,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,26,16,7,1,0,2,0,0,0,0,0,0,0,0,0
+,Transferred to another center,,48,37,4,0,1,3,2,1,0,0,0,0,0,0,0
+,Died,,204,120,47,0,7,16,13,1,0,0,0,0,0,0,0
+,Other,,149,88,44,1,6,6,4,0,0,0,0,0,0,0,0
+,Condition Improved,,44,4,30,0,0,9,1,0,0,0,0,0,0,0,0
+,Too Sick to Transplant,,156,109,34,2,3,6,2,0,0,0,0,0,0,0,0
+,Transplanted At Another Center,,45,33,8,1,1,2,0,0,0,0,0,0,0,0,0
+Arizona,All Removal Reason,,"29,418","17,131","6,885",307,861,"2,230","1,860",62,81,0,0,1,0,0,0
+,Deceased Donor Transplant,,"15,933","7,855","4,104",164,599,"1,572","1,560",33,45,0,0,1,0,0,0
+,Living Donor Transplant,,"3,550","3,335",156,0,43,0,15,0,1,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,3,1,1,1,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,10,9,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,13,0,10,0,0,1,2,0,0,0,0,0,0,0,0
+,Transplanted in another country,,9,8,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,249,166,57,2,3,15,4,2,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,23,15,0,8,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,39,0,0,0,39,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,95,93,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,11,6,4,1,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,278,175,54,19,5,18,6,0,1,0,0,0,0,0,0
+,Transferred to another center,,977,711,181,9,19,32,23,1,1,0,0,0,0,0,0
+,Died,,"2,561","1,559",567,13,45,247,106,13,11,0,0,0,0,0,0
+,Other,,"2,253","1,457",497,51,57,123,57,7,4,0,0,0,0,0,0
+,Condition Improved,,707,90,440,6,5,132,22,3,9,0,0,0,0,0,0
+,Too Sick to Transplant,,"2,138","1,294",654,27,31,86,36,3,7,0,0,0,0,0,0
+,Transplanted At Another Center,,566,356,159,3,13,4,29,0,2,0,0,0,0,0,0
+Arkansas,All Removal Reason,,"11,536","6,519","2,822",92,307,"1,277",472,18,29,0,0,0,0,0,0
+,Deceased Donor Transplant,,"6,762","3,494","1,867",33,156,851,339,4,18,0,0,0,0,0,0
+,Living Donor Transplant,,651,598,47,0,2,0,4,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,
+,Deceased Donor Multi-Organ Tx,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,4,0,3,0,0,1,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,67,44,16,1,2,3,0,0,1,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,5,3,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,44,0,0,0,44,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,43,43,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,78,44,17,2,2,8,5,0,0,0,0,0,0,0,0
+,Transferred to another center,,175,110,23,2,5,25,7,1,2,0,0,0,0,0,0
+,Died,,"1,108",590,281,1,38,129,61,4,4,0,0,0,0,0,0
+,Other,,811,487,182,36,19,64,18,5,0,0,0,0,0,0,0
+,Condition Improved,,304,36,135,1,3,105,20,2,2,0,0,0,0,0,0
+,Too Sick to Transplant,,849,561,166,10,11,85,14,2,0,0,0,0,0,0,0
+,Transplanted At Another Center,,626,502,85,2,25,6,4,0,2,0,0,0,0,0,0
+California,All Removal Reason,,"215,144","135,540","50,562","1,269","5,203","13,514","8,193",423,431,4,0,1,3,1,0
+,Deceased Donor Transplant,,"91,577","46,845","24,942",478,"2,635","10,145","6,035",243,249,1,0,0,3,1,0
+,Living Donor Transplant,,"19,545","18,110","1,255",0,116,3,61,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,57,35,12,1,8,0,1,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,84,78,1,4,1,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,90,0,78,1,0,8,2,0,1,0,0,0,0,0,0
+,Transplanted in another country,,389,373,13,0,3,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,"2,511","1,535",804,39,32,70,25,0,6,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,105,56,0,49,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,222,0,0,0,222,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,6,0,0,0,6,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,976,938,0,38,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,69,24,25,0,13,4,3,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,54,0,0,54,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,"2,526","1,674",625,38,32,104,47,2,4,0,0,0,0,0,0
+,Transferred to another center,,"7,983","6,349","1,084",34,261,155,86,8,6,0,0,0,0,0,0
+,Died,,"35,428","24,868","7,635",91,593,"1,210",882,73,74,1,0,1,0,0,0
+,Other,,"20,931","14,098","4,897",309,662,515,385,48,16,1,0,0,0,0,0
+,Condition Improved,,"4,874",603,"3,254",26,48,656,229,21,37,0,0,0,0,0,0
+,Too Sick to Transplant,,"17,593","11,299","4,828",92,376,582,354,28,33,1,0,0,0,0,0
+,Transplanted At Another Center,,"10,122","8,653","1,109",15,195,62,83,0,5,0,0,0,0,0,0
+Colorado,All Removal Reason,,"22,302","12,980","5,573",227,655,"1,652","1,147",21,47,0,0,0,0,0,0
+,Deceased Donor Transplant,,"10,377","4,851","2,933",63,382,"1,252",852,11,33,0,0,0,0,0,0
+,Living Donor Transplant,,"3,214","2,907",304,0,3,0,0,0,0,0,0,0,0,0,0
+,
+,Deceased Donor Emergency Tx,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,11,11,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,13,0,7,0,0,6,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,398,243,136,8,5,3,2,0,1,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,10,5,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,78,0,0,0,78,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,269,244,0,25,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,6,3,0,1,1,1,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,22,0,0,22,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,115,75,26,6,2,4,2,0,0,0,0,0,0,0,0
+,Transferred to another center,,725,580,88,2,24,19,10,2,0,0,0,0,0,0,0
+,Died,,"2,534","1,423",712,19,70,149,152,2,7,0,0,0,0,0,0
+,Other,,"1,546","1,045",301,53,44,65,33,3,2,0,0,0,0,0,0
+,Condition Improved,,748,129,486,4,2,70,52,1,4,0,0,0,0,0,0
+,Too Sick to Transplant,,"1,595",993,465,13,17,70,35,2,0,0,0,0,0,0,0
+,Transplanted At Another Center,,631,461,115,6,27,13,9,0,0,0,0,0,0,0,0
+Connecticut,All Removal Reason,,"17,135","9,812","3,951",295,350,"1,856",788,25,57,0,0,1,0,0,0
+,Deceased Donor Transplant,,"7,423","3,532","1,845",119,76,"1,300",518,3,30,0,0,0,0,0,0
+,Living Donor Transplant,,"2,114","1,941",165,0,7,0,1,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,2,0,1,1,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,16,0,13,0,0,3,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,9,7,2,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,170,108,45,7,2,3,5,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,11,2,0,9,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,60,0,0,0,60,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,43,36,0,7,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,5,2,3,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,5,0,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,138,80,28,5,3,13,7,2,0,0,0,0,0,0,0
+,Transferred to another center,,474,287,102,27,16,25,14,2,1,0,0,0,0,0,0
+,Died,,"2,560","1,497",617,21,78,200,123,10,14,0,0,0,0,0,0
+,Other,,"1,213",612,355,61,53,79,44,5,3,0,0,1,0,0,0
+,Condition Improved,,388,44,186,5,2,120,23,2,6,0,0,0,0,0,0
+,Too Sick to Transplant,,"1,324",780,387,20,15,90,29,1,2,0,0,0,0,0,0
+,Transplanted At Another Center,,"1,176",880,202,8,38,23,24,0,1,0,0,0,0,0,0
+Delaware,All Removal Reason,,"6,830","4,093","1,564",120,169,427,424,11,22,0,0,0,0,0,0
+,Deceased Donor Transplant,,"2,931","1,364",799,50,90,296,315,4,13,0,0,0,0,0,0
+,Living Donor Transplant,,532,480,50,0,2,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,
+,Patient died during TX procedure,,6,1,3,1,0,0,0,0,1,0,0,0,0,0,0
+,Unable to contact candidate,,116,77,22,3,2,3,6,1,2,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,9,3,0,6,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,16,0,0,0,16,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,63,52,0,11,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,4,0,0,4,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,82,51,14,6,1,7,3,0,0,0,0,0,0,0,0
+,Transferred to another center,,268,226,27,0,3,6,5,0,1,0,0,0,0,0,0
+,Died,,919,568,229,7,20,39,49,4,3,0,0,0,0,0,0
+,Other,,650,479,104,19,11,24,13,0,0,0,0,0,0,0,0
+,Condition Improved,,188,20,127,6,0,26,7,1,1,0,0,0,0,0,0
+,Too Sick to Transplant,,608,413,144,4,7,25,14,1,0,0,0,0,0,0,0
+,Transplanted At Another Center,,430,353,45,3,15,1,12,0,1,0,0,0,0,0,0
+District of Columbia,All Removal Reason,,"4,764","3,179",930,63,168,284,101,7,32,0,0,0,0,0,0
+,Deceased Donor Transplant,,"2,020","1,144",510,22,70,178,69,4,23,0,0,0,0,0,0
+,Living Donor Transplant,,400,361,34,0,5,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,6,5,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,85,49,29,2,3,0,2,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,9,5,0,4,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,14,0,0,0,14,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,41,37,0,4,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,3,0,0,3,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,58,42,4,3,2,6,0,0,1,0,0,0,0,0,0
+,Transferred to another center,,340,299,22,0,11,6,2,0,0,0,0,0,0,0,0
+,Died,,685,466,140,2,28,30,12,1,6,0,0,0,0,0,0
+,Other,,407,283,60,17,13,25,8,1,0,0,0,0,0,0,0
+,Condition Improved,,76,6,43,3,2,16,4,1,1,0,0,0,0,0,0
+,Too Sick to Transplant,,352,258,58,0,13,19,3,0,1,0,0,0,0,0,0
+,Transplanted At Another Center,,259,218,27,3,6,4,1,0,0,0,0,0,0,0,0
+Florida,All Removal Reason,,"90,894","51,832","21,995",692,"2,250","7,836","5,627",169,482,11,0,0,0,0,0
+,Deceased Donor Transplant,,"53,339","25,241","15,783",395,"1,688","5,711","4,107",61,351,2,0,0,0,0,0
+,Living Donor Transplant,,"6,256","6,068",176,0,8,0,4,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,23,9,9,1,0,4,0,0,0,0,0,0,0,0,0
+,
+,Deceased Donor Multi-Organ Tx,,34,17,1,13,2,0,1,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,57,2,41,5,0,1,3,0,5,0,0,0,0,0,0
+,Transplanted in another country,,49,48,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,982,798,125,10,9,24,14,1,1,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,65,33,0,32,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,26,0,0,0,26,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,6,0,0,0,6,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,348,309,0,39,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,29,16,7,0,0,5,1,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,4,0,0,4,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,680,401,162,19,8,48,32,0,10,0,0,0,0,0,0
+,Transferred to another center,,"1,482","1,007",238,3,26,99,99,7,3,0,0,0,0,0,0
+,Died,,"8,179","5,020","1,640",46,156,672,551,45,45,4,0,0,0,0,0
+,Other,,"6,382","4,404","1,149",59,122,359,257,15,16,1,0,0,0,0,0
+,Condition Improved,,"2,239",292,"1,174",32,23,475,188,23,30,2,0,0,0,0,0
+,Too Sick to Transplant,,"5,913","3,801","1,220",26,90,417,323,15,19,2,0,0,0,0,0
+,Transplanted At Another Center,,"4,795","4,360",269,8,86,21,47,2,2,0,0,0,0,0,0
+Georgia,All Removal Reason,,"47,945","31,033","9,878",265,"1,298","3,655","1,602",42,172,0,0,0,0,0,0
+,Deceased Donor Transplant,,"23,546","11,728","6,949",124,821,"2,609","1,199",16,100,0,0,0,0,0,0
+,Living Donor Transplant,,"4,382","4,273",104,0,4,0,1,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,6,2,3,0,0,1,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,9,7,0,1,0,0,0,0,1,0,0,0,0,0,0
+,Patient died during TX procedure,,19,0,11,1,0,4,2,0,1,0,0,0,0,0,0
+,Transplanted in another country,,21,20,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,605,534,44,6,8,4,6,1,2,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,19,5,0,14,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,38,0,0,0,38,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,584,572,0,12,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,7,3,2,0,1,1,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,399,268,99,4,4,11,12,1,0,0,0,0,0,0,0
+,Transferred to another center,,703,514,90,2,23,49,21,1,3,0,0,0,0,0,0
+,Died,,"5,246","3,794",786,21,123,348,137,13,24,0,0,0,0,0,0
+,Other,,"5,062","4,190",416,37,132,186,86,3,12,0,0,0,0,0,0
+,Condition Improved,,852,91,489,16,4,207,23,6,16,0,0,0,0,0,0
+,Too Sick to Transplant,,"3,445","2,283",789,10,52,202,103,1,5,0,0,0,0,0,0
+,Transplanted At Another Center,,"2,999","2,748",95,15,88,33,12,0,8,0,0,0,0,0,0
+Hawaii,All Removal Reason,,"6,120","4,611","1,049",29,89,253,68,6,15,0,0,0,0,0,0
+,Deceased Donor Transplant,,"2,523","1,568",636,5,50,201,51,3,9,0,0,0,0,0,0
+,
+,Living Donor Transplant,,505,490,13,0,2,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,3,0,3,0,0,0,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,8,7,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,66,53,13,0,0,0,0,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,6,1,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,3,0,0,0,3,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,39,31,0,8,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,5,4,0,0,0,1,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,225,213,8,1,2,1,0,0,0,0,0,0,0,0,0
+,Transferred to another center,,130,103,23,0,0,3,1,0,0,0,0,0,0,0,0
+,Died,,838,671,130,2,9,21,3,1,1,0,0,0,0,0,0
+,Other,,546,447,68,3,13,9,5,1,0,0,0,0,0,0,0
+,Condition Improved,,67,5,52,0,0,9,1,0,0,0,0,0,0,0,0
+,Too Sick to Transplant,,668,560,81,3,4,8,7,1,4,0,0,0,0,0,0
+,Transplanted At Another Center,,486,457,21,1,6,0,0,0,1,0,0,0,0,0,0
+Idaho,All Removal Reason,,"5,085","2,840","1,371",30,154,440,223,10,17,0,0,0,0,0,0
+,Deceased Donor Transplant,,"2,951","1,412",873,18,115,331,186,5,11,0,0,0,0,0,0
+,Living Donor Transplant,,674,606,65,0,3,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,6,0,4,0,1,0,0,0,1,0,0,0,0,0,0
+,Unable to contact candidate,,34,22,11,0,0,1,0,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,4,3,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,3,0,0,0,3,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,24,23,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,29,16,6,2,1,3,1,0,0,0,0,0,0,0,0
+,Transferred to another center,,124,80,26,0,3,11,3,1,0,0,0,0,0,0,0
+,Died,,385,219,102,1,9,34,15,2,3,0,0,0,0,0,0
+,Other,,299,175,91,4,13,9,5,2,0,0,0,0,0,0,0
+,Condition Improved,,126,16,81,0,2,25,2,0,0,0,0,0,0,0,0
+,Too Sick to Transplant,,308,192,78,2,3,22,11,0,0,0,0,0,0,0,0
+,Transplanted At Another Center,,117,75,34,1,1,4,0,0,2,0,0,0,0,0,0
+Illinois,All Removal Reason,,"80,035","49,579","17,060","1,044","3,090","5,315","3,647",86,213,0,0,0,0,1,0
+,Deceased Donor Transplant,,"37,648","18,981","9,590",524,"1,964","3,734","2,700",36,119,0,0,0,0,0,0
+,Living Donor Transplant,,"8,873","8,195",619,1,46,0,4,0,8,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,21,12,7,1,0,1,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,87,85,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,57,2,45,1,0,3,4,0,2,0,0,0,0,0,0
+,Transplanted in another country,,44,43,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,"1,113",808,218,34,33,13,4,1,2,0,0,0,0,0,0
+,
+,"Waiting for KP, will not Accept Isol. Or",,53,40,0,13,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,152,0,0,0,152,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,734,695,0,39,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,38,13,21,0,3,1,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,17,0,0,17,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,595,361,130,38,15,32,18,0,1,0,0,0,0,0,0
+,Transferred to another center,,"2,249","1,670",307,23,76,102,63,4,4,0,0,0,0,0,0
+,Died,,"9,657","6,462","1,983",41,248,454,405,28,36,0,0,0,0,0,0
+,Other,,"6,263","4,234","1,069",210,259,320,150,6,14,0,0,0,0,1,0
+,Condition Improved,,"2,088",319,"1,308",19,21,299,108,7,7,0,0,0,0,0,0
+,Too Sick to Transplant,,"5,581","3,407","1,493",56,126,331,156,4,8,0,0,0,0,0,0
+,Transplanted At Another Center,,"4,763","4,250",269,25,147,25,35,0,12,0,0,0,0,0,0
+Indiana,All Removal Reason,,"30,592","16,742","6,574",681,"1,165","2,927","2,195",23,285,0,0,0,0,0,0
+,Deceased Donor Transplant,,"16,619","6,955","4,589",463,776,"1,997","1,627",9,203,0,0,0,0,0,0
+,Living Donor Transplant,,"2,612","2,494",109,0,4,0,4,0,1,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,23,22,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,17,0,10,1,0,2,3,0,1,0,0,0,0,0,0
+,Transplanted in another country,,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,250,180,40,14,11,3,0,0,2,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,8,3,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,63,0,0,0,63,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,4,0,0,0,4,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,617,615,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,14,7,6,0,1,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,5,0,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,13,13,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,270,160,33,23,6,29,16,0,3,0,0,0,0,0,0
+,Transferred to another center,,639,448,64,6,25,49,44,2,1,0,0,0,0,0,0
+,Died,,"2,840","1,625",535,32,95,306,216,7,24,0,0,0,0,0,0
+,Other,,"2,006","1,410",214,66,79,139,83,3,12,0,0,0,0,0,0
+,Condition Improved,,804,156,316,27,11,207,67,2,18,0,0,0,0,0,0
+,Too Sick to Transplant,,"2,486","1,657",461,30,49,160,112,0,17,0,0,0,0,0,0
+,Transplanted At Another Center,,"1,299",994,197,6,41,35,23,0,3,0,0,0,0,0,0
+Iowa,All Removal Reason,,"13,595","7,681","2,983",262,542,"1,284",774,28,41,0,0,0,0,0,0
+,Deceased Donor Transplant,,"7,146","3,372","1,894",162,316,828,540,8,26,0,0,0,0,0,0
+,Living Donor Transplant,,"1,598","1,519",69,0,6,0,4,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,3,0,0,3,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,2,0,0,1,1,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,5,0,5,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,89,67,7,5,3,3,3,1,0,0,0,0,0,0,0
+,
+,"Waiting for KP, will not Accept Isol. Or",,14,6,0,8,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,36,0,0,0,36,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,85,81,0,4,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,2,1,0,0,0,0,1,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,5,0,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,122,62,25,12,3,11,9,0,0,0,0,0,0,0,0
+,Transferred to another center,,272,170,21,4,19,35,22,0,1,0,0,0,0,0,0
+,Died,,"1,207",554,326,14,43,151,96,12,11,0,0,0,0,0,0
+,Other,,866,521,170,28,39,71,33,4,0,0,0,0,0,0,0
+,Condition Improved,,382,59,194,1,3,91,31,3,0,0,0,0,0,0,0
+,Too Sick to Transplant,,"1,025",696,200,10,33,67,18,0,1,0,0,0,0,0,0
+,Transplanted At Another Center,,732,571,72,5,38,27,17,0,2,0,0,0,0,0,0
+Kansas,All Removal Reason,,"10,902","5,921","2,658",77,283,"1,310",611,13,29,0,0,0,0,0,0
+,Deceased Donor Transplant,,"6,655","3,275","1,772",48,186,948,407,5,14,0,0,0,0,0,0
+,Living Donor Transplant,,867,812,51,0,1,0,3,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,6,0,6,0,0,0,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,75,43,21,1,0,7,3,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,14,13,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,12,0,0,0,12,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,88,87,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,66,37,12,4,3,6,4,0,0,0,0,0,0,0,0
+,Transferred to another center,,322,226,26,5,19,30,16,0,0,0,0,0,0,0,0
+,Died,,833,347,264,1,20,96,93,2,10,0,0,0,0,0,0
+,Other,,626,360,141,3,22,73,25,2,0,0,0,0,0,0,0
+,Condition Improved,,345,55,144,1,2,96,42,3,2,0,0,0,0,0,0
+,Too Sick to Transplant,,731,472,167,10,14,53,11,1,3,0,0,0,0,0,0
+,Transplanted At Another Center,,253,188,53,1,3,1,7,0,0,0,0,0,0,0,0
+Kentucky,All Removal Reason,,"19,162","9,916","4,729",160,581,"2,183","1,485",39,66,0,0,0,0,3,0
+,Deceased Donor Transplant,,"10,585","4,530","3,058",82,377,"1,402","1,082",12,40,0,0,0,0,2,0
+,Living Donor Transplant,,"1,436","1,364",57,0,15,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,8,6,0,2,0,0,0,0,0,0,0,0,0,0,0
+,
+,Patient died during TX procedure,,18,0,16,0,0,0,1,1,0,0,0,0,0,0,0
+,Transplanted in another country,,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,171,129,32,1,5,3,1,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,17,8,0,9,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,23,0,0,0,23,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,112,103,0,9,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,124,47,24,4,3,26,19,1,0,0,0,0,0,0,0
+,Transferred to another center,,284,163,39,0,9,50,21,1,1,0,0,0,0,0,0
+,Died,,"2,075",971,618,8,44,239,176,11,8,0,0,0,0,0,0
+,Other,,"1,298",692,324,29,53,115,75,5,4,0,0,0,0,1,0
+,Condition Improved,,466,48,205,3,4,166,32,3,5,0,0,0,0,0,0
+,Too Sick to Transplant,,"1,405",878,275,11,22,143,67,5,4,0,0,0,0,0,0
+,Transplanted At Another Center,,"1,127",968,79,0,26,39,11,0,4,0,0,0,0,0,0
+Louisiana,All Removal Reason,,"24,820","14,506","5,393",253,"1,070","2,478","1,010",34,76,0,0,0,0,0,0
+,Deceased Donor Transplant,,"12,602","5,828","3,727",131,725,"1,307",818,19,47,0,0,0,0,0,0
+,Living Donor Transplant,,"1,741","1,665",59,0,16,0,1,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,6,5,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,17,0,15,0,0,1,1,0,0,0,0,0,0,0,0
+,Transplanted in another country,,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,168,133,24,1,2,7,1,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,36,21,0,15,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,22,0,0,0,22,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,209,191,0,18,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,13,5,3,0,1,3,0,1,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,237,175,33,4,1,18,5,0,1,0,0,0,0,0,0
+,Transferred to another center,,584,405,87,5,19,55,12,0,1,0,0,0,0,0,0
+,Died,,"3,138","2,013",478,17,102,447,63,5,13,0,0,0,0,0,0
+,Other,,"2,500","1,788",319,39,86,227,37,3,1,0,0,0,0,0,0
+,Condition Improved,,551,87,220,8,20,186,16,5,9,0,0,0,0,0,0
+,Too Sick to Transplant,,"2,148","1,469",358,11,45,216,47,1,1,0,0,0,0,0,0
+,Transplanted At Another Center,,838,715,68,3,29,11,9,0,3,0,0,0,0,0,0
+Maine,All Removal Reason,,"4,917","2,567","1,326",89,78,446,389,10,12,0,0,0,0,0,0
+,Deceased Donor Transplant,,"2,294",989,655,43,32,316,248,4,7,0,0,0,0,0,0
+,Living Donor Transplant,,781,687,89,0,1,0,4,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,
+,Deceased Donor Multi-Organ Tx,,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,4,0,3,0,0,0,1,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,36,18,15,2,0,0,1,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,4,2,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,12,0,0,0,12,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,24,23,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,35,20,5,3,0,4,3,0,0,0,0,0,0,0,0
+,Transferred to another center,,114,68,21,7,3,9,6,0,0,0,0,0,0,0,0
+,Died,,616,252,230,5,10,51,60,3,5,0,0,0,0,0,0
+,Other,,343,187,84,18,11,18,23,2,0,0,0,0,0,0,0
+,Condition Improved,,157,15,106,0,1,20,15,0,0,0,0,0,0,0,0
+,Too Sick to Transplant,,369,226,91,5,3,25,18,1,0,0,0,0,0,0,0
+,Transplanted At Another Center,,114,69,27,1,4,3,10,0,0,0,0,0,0,0,0
+Maryland,All Removal Reason,,"43,123","26,511","9,478",671,"1,483","2,878","1,863",65,165,0,1,2,0,6,0
+,Deceased Donor Transplant,,"19,373","10,054","4,859",337,838,"1,849","1,296",21,116,0,1,0,0,2,0
+,Living Donor Transplant,,"4,607","4,165",421,0,20,0,1,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,4,2,1,0,0,1,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,10,9,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,15,0,14,0,0,1,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,41,40,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,674,396,233,9,10,4,18,1,2,0,0,0,0,1,0
+,"Waiting for KP, will not Accept Isol. Or",,45,15,0,30,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,124,0,0,0,124,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,7,0,0,0,7,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,510,474,0,36,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,20,13,4,0,3,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,17,0,0,17,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,442,294,68,28,11,23,11,2,3,0,0,1,0,1,0
+,Transferred to another center,,"1,236",995,113,8,32,70,14,2,2,0,0,0,0,0,0
+,Died,,"6,758","4,146","1,807",39,171,319,240,13,23,0,0,0,0,0,0
+,Other,,"2,838","1,782",564,103,133,163,75,11,6,0,0,0,0,1,0
+,Condition Improved,,922,118,498,10,10,205,71,4,5,0,0,1,0,0,0
+,Too Sick to Transplant,,"2,690","1,697",560,34,56,229,101,9,4,0,0,0,0,0,0
+,Transplanted At Another Center,,"2,785","2,306",335,19,68,14,36,2,4,0,0,0,0,1,0
+Massachusetts,All Removal Reason,,"34,016","19,321","9,511",525,648,"2,264","1,635",30,71,0,2,6,0,3,0
+,Deceased Donor Transplant,,"15,266","7,456","4,583",216,209,"1,658","1,081",15,41,0,1,4,0,2,0
+,Living Donor Transplant,,"4,026","3,591",411,0,6,0,18,0,0,0,0,0,0,0,0
+,
+,Deceased Donor Emergency Tx,,5,4,0,0,0,1,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,34,29,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,18,0,14,0,0,3,1,0,0,0,0,0,0,0,0
+,Transplanted in another country,,35,32,3,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,397,226,152,10,4,5,0,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,24,7,0,17,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,133,0,0,0,133,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,154,137,0,17,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,12,8,3,0,0,1,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,24,0,0,24,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,336,193,104,15,2,12,6,0,2,0,0,2,0,0,0
+,Transferred to another center,,"1,148",818,197,20,37,49,24,0,3,0,0,0,0,0,0
+,Died,,"5,155","3,045","1,512",30,94,219,237,8,10,0,0,0,0,0,0
+,Other,,"2,379","1,275",742,117,81,87,67,4,5,0,0,0,0,1,0
+,Condition Improved,,"1,039",101,749,5,3,108,68,1,4,0,0,0,0,0,0
+,Too Sick to Transplant,,"2,901","1,758",843,46,43,111,92,2,5,0,1,0,0,0,0
+,Transplanted At Another Center,,930,641,198,3,36,10,41,0,1,0,0,0,0,0,0
+Michigan,All Removal Reason,,"51,759","32,391","10,063",871,"1,288","3,676","3,204",55,211,0,0,0,0,0,0
+,Deceased Donor Transplant,,"24,837","12,653","6,274",358,626,"2,492","2,267",31,136,0,0,0,0,0,0
+,Living Donor Transplant,,"6,219","5,895",316,0,6,0,2,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,8,4,0,4,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,28,1,22,1,0,1,2,0,1,0,0,0,0,0,0
+,Transplanted in another country,,23,22,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,363,289,51,9,4,5,3,0,2,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,91,5,0,86,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,191,0,0,0,191,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,377,363,0,14,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,15,7,2,0,4,1,1,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,37,0,0,37,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,308,207,31,29,15,13,12,0,1,0,0,0,0,0,0
+,Transferred to another center,,"1,357","1,128",89,13,29,56,42,0,0,0,0,0,0,0,0
+,Died,,"5,946","3,692","1,249",54,143,370,400,10,28,0,0,0,0,0,0
+,Other,,"4,198","2,870",635,168,114,237,159,5,10,0,0,0,0,0,0
+,Condition Improved,,"1,219",212,663,16,2,205,103,6,12,0,0,0,0,0,0
+,Too Sick to Transplant,,"4,330","3,107",616,67,83,282,160,3,12,0,0,0,0,0,0
+,Transplanted At Another Center,,"2,199","1,924",114,15,70,14,53,0,9,0,0,0,0,0,0
+Minnesota,All Removal Reason,,"26,872","15,077","5,305","1,133","1,433","2,235","1,556",73,54,0,0,2,1,3,0
+,Deceased Donor Transplant,,"12,376","5,185","3,201",659,625,"1,489","1,155",29,28,0,0,2,1,2,0
+,
+,Living Donor Transplant,,"4,415","4,085",313,3,8,0,3,0,3,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,6,1,2,3,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,14,0,14,0,0,0,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,13,13,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,231,135,46,27,9,6,5,1,1,0,0,0,0,1,0
+,"Waiting for KP, will not Accept Isol. Or",,11,6,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,326,0,0,0,326,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,11,0,0,0,11,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,525,511,0,14,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,5,3,2,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,61,0,0,61,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,13,13,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,225,144,33,16,3,19,9,0,1,0,0,0,0,0,0
+,Transferred to another center,,730,541,57,10,31,74,15,2,0,0,0,0,0,0,0
+,Died,,"3,372","1,896",752,50,201,245,203,14,11,0,0,0,0,0,0
+,Other,,"1,745","1,039",201,220,108,90,68,16,3,0,0,0,0,0,0
+,Condition Improved,,678,132,283,14,9,179,51,7,3,0,0,0,0,0,0
+,Too Sick to Transplant,,"1,602","1,002",337,47,67,109,36,2,2,0,0,0,0,0,0
+,Transplanted At Another Center,,509,367,64,4,35,24,11,2,2,0,0,0,0,0,0
+Mississippi,All Removal Reason,,"16,610","11,137","3,179",94,377,"1,258",506,29,30,0,0,0,0,0,0
+,Deceased Donor Transplant,,"8,153","4,392","2,298",55,245,770,359,15,19,0,0,0,0,0,0
+,Living Donor Transplant,,893,842,47,0,3,0,1,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,3,2,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,3,2,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,10,1,7,0,0,1,1,0,0,0,0,0,0,0,0
+,Transplanted in another country,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,295,277,14,1,1,1,1,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,14,7,0,7,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,9,0,0,0,9,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,68,63,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,9,5,1,0,0,1,1,1,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,114,73,22,2,0,13,4,0,0,0,0,0,0,0,0
+,Transferred to another center,,215,161,29,0,2,19,3,1,0,0,0,0,0,0,0
+,Died,,"2,091","1,547",264,5,28,169,64,7,7,0,0,0,0,0,0
+,Other,,"1,399","1,076",131,14,31,105,36,5,1,0,0,0,0,0,0
+,Condition Improved,,241,31,115,0,3,83,7,0,2,0,0,0,0,0,0
+,Too Sick to Transplant,,"1,185",856,205,2,20,81,21,0,0,0,0,0,0,0,0
+,Transplanted At Another Center,,"1,906","1,801",45,1,35,15,8,0,1,0,0,0,0,0,0
+Missouri,All Removal Reason,,"27,171","15,943","6,081",178,738,"2,531","1,571",57,72,0,0,0,0,0,0
+,
+,Deceased Donor Transplant,,"15,796","8,145","4,082",104,471,"1,843","1,080",20,51,0,0,0,0,0,0
+,Living Donor Transplant,,"2,202","2,130",67,0,2,0,3,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,4,1,0,0,0,2,0,1,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,3,2,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,12,0,8,0,0,2,1,1,0,0,0,0,0,0,0
+,Transplanted in another country,,8,6,2,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,183,138,34,2,1,4,3,1,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,30,23,0,7,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,29,0,0,0,29,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,156,154,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,8,4,2,0,0,2,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,4,0,0,4,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,140,84,36,1,1,10,6,2,0,0,0,0,0,0,0
+,Transferred to another center,,670,526,46,6,21,40,29,2,0,0,0,0,0,0,0
+,Died,,"2,801","1,600",604,3,76,230,265,18,5,0,0,0,0,0,0
+,Other,,"1,657","1,077",317,41,68,87,58,3,6,0,0,0,0,0,0
+,Condition Improved,,716,105,348,1,6,161,88,4,3,0,0,0,0,0,0
+,Too Sick to Transplant,,"1,948","1,278",455,5,26,143,32,4,5,0,0,0,0,0,0
+,Transplanted At Another Center,,799,667,80,1,35,7,6,1,2,0,0,0,0,0,0
+Montana,All Removal Reason,,"3,436","2,129",671,65,161,227,172,4,7,0,0,0,0,0,0
+,Deceased Donor Transplant,,"1,583",768,382,37,94,169,129,2,2,0,0,0,0,0,0
+,Living Donor Transplant,,501,453,41,0,7,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,50,33,11,0,0,3,2,0,1,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,17,0,0,0,17,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,35,33,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,4,0,0,4,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,35,23,6,4,0,1,1,0,0,0,0,0,0,0,0
+,Transferred to another center,,121,100,7,0,4,5,5,0,0,0,0,0,0,0,0
+,Died,,355,238,59,2,12,16,25,1,2,0,0,0,0,0,0
+,Other,,247,170,38,11,12,10,4,1,1,0,0,0,0,0,0
+,Condition Improved,,80,16,51,0,0,12,1,0,0,0,0,0,0,0,0
+,Too Sick to Transplant,,260,178,54,4,9,10,4,0,1,0,0,0,0,0,0
+,Transplanted At Another Center,,143,114,20,1,6,1,1,0,0,0,0,0,0,0,0
+Nebraska,All Removal Reason,,"8,511","4,565","2,127",192,272,855,417,11,72,0,0,0,0,0,0
+,Deceased Donor Transplant,,"4,902","2,205","1,462",124,160,628,261,7,55,0,0,0,0,0,0
+,Living Donor Transplant,,958,908,44,0,2,0,4,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,
+,Patient died during TX procedure,,6,0,4,0,0,1,1,0,0,0,0,0,0,0,0
+,Transplanted in another country,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,43,22,16,1,1,1,2,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,6,1,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,36,0,0,0,36,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,104,101,0,3,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,2,0,0,0,0,1,1,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,6,0,0,6,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,81,39,18,8,5,6,4,0,1,0,0,0,0,0,0
+,Transferred to another center,,87,47,6,2,2,12,18,0,0,0,0,0,0,0,0
+,Died,,774,323,254,4,29,93,59,2,10,0,0,0,0,0,0
+,Other,,429,274,73,16,13,25,26,1,1,0,0,0,0,0,0
+,Condition Improved,,258,55,121,4,4,54,17,1,2,0,0,0,0,0,0
+,Too Sick to Transplant,,517,343,104,15,7,31,14,0,3,0,0,0,0,0,0
+,Transplanted At Another Center,,297,244,25,3,12,3,10,0,0,0,0,0,0,0,0
+Nevada,All Removal Reason,,"10,960","6,970","2,454",67,313,668,452,15,21,0,0,0,0,0,0
+,Deceased Donor Transplant,,"5,379","3,173","1,163",25,173,483,344,9,9,0,0,0,0,0,0
+,Living Donor Transplant,,875,821,49,0,3,0,2,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,3,2,0,0,0,0,1,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,3,0,2,0,0,1,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,7,6,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,113,59,41,3,0,8,2,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,8,5,0,3,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,11,0,0,0,11,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,69,68,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,149,106,32,4,0,7,0,0,0,0,0,0,0,0,0
+,Transferred to another center,,385,285,70,1,12,10,7,0,0,0,0,0,0,0,0
+,Died,,"1,274",762,350,4,37,71,43,2,5,0,0,0,0,0,0
+,Other,,980,605,282,16,32,27,14,2,2,0,0,0,0,0,0
+,Condition Improved,,273,46,184,0,2,24,15,0,2,0,0,0,0,0,0
+,Too Sick to Transplant,,764,470,208,7,18,35,21,2,3,0,0,0,0,0,0
+,Transplanted At Another Center,,662,559,72,1,25,2,3,0,0,0,0,0,0,0,0
+New Hampshire,All Removal Reason,,"5,198","2,728","1,435",147,113,447,305,6,17,0,0,0,0,0,0
+,Deceased Donor Transplant,,"2,327",914,751,69,41,329,210,2,11,0,0,0,0,0,0
+,Living Donor Transplant,,791,696,91,0,2,0,2,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,11,11,0,0,0,0,0,0,0,0,0,0,0,0,0
+,
+,Patient died during TX procedure,,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,45,25,14,4,1,1,0,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,10,5,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,21,0,0,0,21,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,31,26,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,4,0,0,4,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,38,21,9,6,1,1,0,0,0,0,0,0,0,0,0
+,Transferred to another center,,185,143,19,7,5,6,5,0,0,0,0,0,0,0,0
+,Died,,681,354,207,7,15,48,44,1,5,0,0,0,0,0,0
+,Other,,356,181,101,33,14,19,8,0,0,0,0,0,0,0,0
+,Condition Improved,,163,24,100,1,1,24,10,2,1,0,0,0,0,0,0
+,Too Sick to Transplant,,398,238,108,6,6,18,21,1,0,0,0,0,0,0,0
+,Transplanted At Another Center,,129,86,33,0,4,1,5,0,0,0,0,0,0,0,0
+New Jersey,All Removal Reason,,"58,495","38,425","10,484",792,"1,622","4,250","2,683",86,153,0,0,0,0,0,0
+,Deceased Donor Transplant,,"23,842","12,153","5,667",261,743,"3,103","1,791",36,88,0,0,0,0,0,0
+,Living Donor Transplant,,"6,854","6,442",368,1,41,0,2,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,3,1,1,0,0,1,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,28,26,0,0,1,0,0,0,1,0,0,0,0,0,0
+,Patient died during TX procedure,,18,0,10,0,0,5,3,0,0,0,0,0,0,0,0
+,Transplanted in another country,,85,79,4,1,1,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,926,622,178,24,12,19,68,0,3,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,50,15,0,35,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,183,0,0,0,183,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,3,0,0,0,3,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,356,299,0,57,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,9,6,0,0,1,0,2,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,31,0,0,31,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,541,364,82,44,10,21,20,0,0,0,0,0,0,0,0
+,Transferred to another center,,"2,208","1,787",236,19,54,72,33,0,7,0,0,0,0,0,0
+,Died,,"7,374","5,042","1,295",40,143,432,370,31,21,0,0,0,0,0,0
+,Other,,"4,773","3,409",680,175,170,202,115,10,12,0,0,0,0,0,0
+,Condition Improved,,"1,242",179,743,14,15,200,73,5,13,0,0,0,0,0,0
+,Too Sick to Transplant,,"4,068","2,770",898,39,65,155,133,4,4,0,0,0,0,0,0
+,Transplanted At Another Center,,"5,897","5,227",322,51,180,40,73,0,4,0,0,0,0,0,0
+New Mexico,All Removal Reason,,"8,914","5,415","2,401",81,147,464,366,8,32,0,0,0,0,0,0
+,Deceased Donor Transplant,,"4,335","2,350","1,212",44,93,334,282,4,16,0,0,0,0,0,0
+,
+,Living Donor Transplant,,777,692,81,0,4,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,104,44,52,5,0,1,1,0,1,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,5,3,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,7,0,0,0,7,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,3,0,0,0,3,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,30,29,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,82,66,11,1,2,0,2,0,0,0,0,0,0,0,0
+,Transferred to another center,,244,176,48,4,7,4,4,0,1,0,0,0,0,0,0
+,Died,,"1,183",707,365,4,10,45,43,4,5,0,0,0,0,0,0
+,Other,,714,501,160,9,10,22,11,0,1,0,0,0,0,0,0
+,Condition Improved,,216,25,148,3,0,29,10,0,1,0,0,0,0,0,0
+,Too Sick to Transplant,,741,468,228,2,6,24,8,0,5,0,0,0,0,0,0
+,Transplanted At Another Center,,459,345,93,4,5,5,5,0,2,0,0,0,0,0,0
+New York,All Removal Reason,,"120,414","76,044","26,267","1,719","2,751","8,349","4,642",153,483,0,0,5,0,1,0
+,Deceased Donor Transplant,,"51,520","27,642","13,097",493,"1,105","5,685","3,111",82,299,0,0,5,0,1,0
+,Living Donor Transplant,,"13,212","11,812","1,346",0,47,0,7,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,19,8,10,1,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,29,21,0,5,1,0,0,2,0,0,0,0,0,0,0
+,Patient died during TX procedure,,76,1,54,4,1,9,1,1,5,0,0,0,0,0,0
+,Transplanted in another country,,205,186,13,2,3,1,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,"2,255","1,526",506,49,29,82,55,3,5,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,84,25,0,59,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,420,0,0,0,420,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,5,0,0,0,5,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,842,667,0,175,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,31,28,1,0,1,1,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,80,0,0,80,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,"1,297",848,242,100,28,40,34,1,4,0,0,0,0,0,0
+,Transferred to another center,,"5,004","3,930",580,64,117,205,92,6,10,0,0,0,0,0,0
+,Died,,"18,423","11,739","4,553",116,349,967,592,28,79,0,0,0,0,0,0
+,Other,,"8,002","5,300","1,289",355,244,503,279,14,18,0,0,0,0,0,0
+,Condition Improved,,"2,912",260,"2,043",27,29,367,155,8,23,0,0,0,0,0,0
+,Too Sick to Transplant,,"8,167","5,279","1,931",118,158,400,255,7,19,0,0,0,0,0,0
+,Transplanted At Another Center,,"7,826","6,767",602,71,214,89,61,1,21,0,0,0,0,0,0
+,
+North Carolina,All Removal Reason,,"47,654","29,853","8,290",622,"1,609","4,755","2,247",120,153,1,0,0,0,4,0
+,Deceased Donor Transplant,,"24,444","12,669","5,165",190,975,"3,535","1,751",57,98,1,0,0,0,3,0
+,Living Donor Transplant,,"3,533","3,339",176,0,14,0,4,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,14,9,0,3,2,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,16,0,13,0,0,1,0,1,1,0,0,0,0,0,0
+,Transplanted in another country,,13,13,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,361,262,58,10,7,11,10,0,3,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,42,22,0,20,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,125,0,0,0,125,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,678,536,0,142,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,13,7,1,0,2,2,1,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,36,0,0,36,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,482,363,40,18,12,30,14,3,2,0,0,0,0,0,0
+,Transferred to another center,,691,492,100,7,23,44,20,3,2,0,0,0,0,0,0
+,Died,,"5,456","3,492","1,097",33,135,434,218,29,18,0,0,0,0,0,0
+,Other,,"3,600","2,658",444,81,112,188,96,10,10,0,0,0,0,1,0
+,Condition Improved,,"1,122",178,564,8,5,280,70,10,7,0,0,0,0,0,0
+,Too Sick to Transplant,,"3,938","3,058",464,50,87,202,60,7,10,0,0,0,0,0,0
+,Transplanted At Another Center,,"3,089","2,755",168,24,110,28,2,0,2,0,0,0,0,0,0
+North Dakota,All Removal Reason,,"3,225","1,883",609,121,133,291,165,15,8,0,0,0,0,0,0
+,Deceased Donor Transplant,,"1,590",748,377,81,58,195,120,6,5,0,0,0,0,0,0
+,Living Donor Transplant,,406,370,34,0,2,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,2,0,1,0,0,0,1,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,39,23,6,2,2,3,1,1,1,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,33,0,0,0,33,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,45,45,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,3,1,1,0,0,0,1,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,6,0,0,6,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,15,8,3,2,0,1,1,0,0,0,0,0,0,0,0
+,Transferred to another center,,123,97,4,0,5,9,5,3,0,0,0,0,0,0,0
+,Died,,354,196,89,0,12,33,21,1,2,0,0,0,0,0,0
+,Other,,216,136,21,22,10,16,7,4,0,0,0,0,0,0,0
+,Condition Improved,,83,23,34,0,0,25,1,0,0,0,0,0,0,0,0
+,Too Sick to Transplant,,198,147,31,6,3,6,5,0,0,0,0,0,0,0,0
+,Transplanted At Another Center,,109,87,8,2,7,3,2,0,0,0,0,0,0,0,0
+Ohio,All Removal Reason,,"56,347","31,359","13,349",825,"2,186","4,707","3,469",106,329,0,0,2,0,0,15
+,Deceased Donor Transplant,,"31,344","14,641","8,804",441,"1,395","3,107","2,694",47,205,0,0,2,0,0,8
+,
+,Living Donor Transplant,,"5,424","5,013",384,1,19,1,6,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,9,5,3,0,0,1,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,14,9,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,42,0,35,0,0,5,1,0,1,0,0,0,0,0,0
+,Transplanted in another country,,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,389,287,65,6,18,10,2,0,1,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,29,12,0,17,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,143,0,0,0,143,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,3,0,0,0,3,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,391,378,0,13,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,6,3,0,0,0,3,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,14,0,0,14,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,292,180,49,15,7,29,8,0,3,0,0,0,0,0,1
+,Transferred to another center,,"1,079",763,126,11,36,92,50,1,0,0,0,0,0,0,0
+,Died,,"5,677","3,325","1,213",54,214,494,299,31,47,0,0,0,0,0,0
+,Other,,"3,580","2,039",778,135,139,316,136,9,23,0,0,0,0,0,5
+,Condition Improved,,"1,239",148,669,24,7,297,70,7,17,0,0,0,0,0,0
+,Too Sick to Transplant,,"4,131","2,431","1,030",65,97,313,163,10,22,0,0,0,0,0,0
+,Transplanted At Another Center,,"2,529","2,113",193,24,108,39,40,1,10,0,0,0,0,0,1
+Oklahoma,All Removal Reason,,"15,519","8,380","4,196",153,403,"1,451",866,20,50,0,0,0,0,0,0
+,Deceased Donor Transplant,,"8,495","4,054","2,557",60,237,904,639,9,35,0,0,0,0,0,0
+,Living Donor Transplant,,"1,154","1,107",45,0,2,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,3,2,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,9,0,6,1,0,1,0,0,1,0,0,0,0,0,0
+,Transplanted in another country,,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,103,59,34,4,0,4,1,1,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,34,22,0,12,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,34,0,0,0,34,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,47,45,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,3,0,0,3,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,192,118,47,12,5,5,5,0,0,0,0,0,0,0,0
+,Transferred to another center,,465,333,71,2,12,22,25,0,0,0,0,0,0,0,0
+,Died,,"1,712",817,475,12,43,247,104,4,10,0,0,0,0,0,0
+,Other,,"1,137",568,385,27,24,96,35,2,0,0,0,0,0,0,0
+,Condition Improved,,410,62,185,5,0,116,35,3,4,0,0,0,0,0,0
+,Too Sick to Transplant,,"1,166",788,274,12,27,48,16,1,0,0,0,0,0,0,0
+,Transplanted At Another Center,,546,397,116,0,19,8,6,0,0,0,0,0,0,0,0
+Oregon,All Removal Reason,,"10,771","5,942","2,735",42,290,"1,096",604,44,18,0,0,0,0,0,0
+,
+,Deceased Donor Transplant,,"6,780","3,541","1,708",22,209,818,454,20,8,0,0,0,0,0,0
+,Living Donor Transplant,,"1,006",959,38,0,5,1,3,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,8,0,5,0,1,1,0,0,1,0,0,0,0,0,0
+,Unable to contact candidate,,43,33,8,1,0,1,0,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,4,3,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,6,0,0,0,6,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,30,29,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,4,1,0,0,0,1,0,2,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,98,55,31,2,3,6,1,0,0,0,0,0,0,0,0
+,Transferred to another center,,236,153,30,0,15,32,5,0,1,0,0,0,0,0,0
+,Died,,744,359,217,2,14,69,67,15,1,0,0,0,0,0,0
+,Other,,619,280,220,5,19,52,41,1,1,0,0,0,0,0,0
+,Condition Improved,,276,28,177,2,0,56,8,2,3,0,0,0,0,0,0
+,Too Sick to Transplant,,781,442,245,4,12,54,20,1,3,0,0,0,0,0,0
+,Transplanted At Another Center,,134,58,56,1,6,5,5,3,0,0,0,0,0,0,0
+Pennsylvania,All Removal Reason,,"84,962","48,672","19,792","1,752","2,584","6,338","5,214",188,411,0,0,0,0,4,7
+,Deceased Donor Transplant,,"38,607","18,551","10,020",541,"1,249","4,268","3,654",85,233,0,0,0,0,4,2
+,Living Donor Transplant,,"8,633","7,448","1,107",2,65,0,6,0,0,0,0,0,0,0,5
+,Deceased Donor Emergency Tx,,11,5,3,1,0,0,2,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,19,15,0,4,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,38,3,27,0,0,6,1,1,0,0,0,0,0,0,0
+,Transplanted in another country,,29,28,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,"1,090",703,246,25,15,35,57,0,9,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,112,41,0,71,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,279,0,0,0,279,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,4,0,0,0,4,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,795,614,0,181,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,27,20,6,0,0,1,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,97,0,0,97,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,687,383,171,39,17,36,36,2,3,0,0,0,0,0,0
+,Transferred to another center,,"3,268","2,428",536,78,83,92,44,3,4,0,0,0,0,0,0
+,Died,,"10,530","6,089","2,424",142,270,792,704,47,62,0,0,0,0,0,0
+,Other,,"8,062","5,293","1,529",373,304,315,214,15,19,0,0,0,0,0,0
+,Condition Improved,,"2,471",289,"1,372",49,36,471,183,17,54,0,0,0,0,0,0
+,Too Sick to Transplant,,"7,026","4,183","2,004",104,133,304,260,18,20,0,0,0,0,0,0
+,Transplanted At Another Center,,"3,175","2,577",346,45,129,18,53,0,7,0,0,0,0,0,0
+Puerto Rico,All Removal Reason,,"8,892","6,271","1,858",43,382,293,40,1,4,0,0,0,0,0,0
+,Deceased Donor Transplant,,"4,234","2,365","1,328",16,266,224,31,0,4,0,0,0,0,0,0
+,
+,Living Donor Transplant,,394,352,40,0,2,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,155,122,28,2,3,0,0,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,6,1,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,13,0,0,0,13,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,176,173,0,3,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,306,276,16,5,6,3,0,0,0,0,0,0,0,0,0
+,Transferred to another center,,78,55,20,0,1,2,0,0,0,0,0,0,0,0,0
+,Died,,"1,125",887,159,1,33,40,4,1,0,0,0,0,0,0,0
+,Other,,616,537,50,6,17,6,0,0,0,0,0,0,0,0,0
+,Condition Improved,,104,13,77,2,1,11,0,0,0,0,0,0,0,0,0
+,Too Sick to Transplant,,769,658,89,1,13,5,3,0,0,0,0,0,0,0,0
+,Transplanted At Another Center,,908,826,50,1,27,2,2,0,0,0,0,0,0,0,0
+Rhode Island,All Removal Reason,,"4,619","2,687","1,187",74,53,344,262,4,8,0,0,0,0,0,0
+,Deceased Donor Transplant,,"2,121","1,095",559,28,13,245,175,0,6,0,0,0,0,0,0
+,Living Donor Transplant,,672,614,56,0,0,0,2,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,41,11,28,0,0,2,0,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,4,2,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,9,0,0,0,9,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,3,0,0,3,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,40,21,11,5,0,0,3,0,0,0,0,0,0,0,0
+,Transferred to another center,,139,89,32,2,4,5,7,0,0,0,0,0,0,0,0
+,Died,,685,384,193,8,13,46,37,3,1,0,0,0,0,0,0
+,Other,,287,141,94,21,9,11,10,0,1,0,0,0,0,0,0
+,Condition Improved,,112,8,75,1,0,19,8,1,0,0,0,0,0,0,0
+,Too Sick to Transplant,,325,184,113,3,2,13,10,0,0,0,0,0,0,0,0
+,Transplanted At Another Center,,159,118,24,1,3,3,10,0,0,0,0,0,0,0,0
+South Carolina,All Removal Reason,,"25,958","17,418","4,420",259,"1,016","1,815",920,22,88,0,0,0,0,0,0
+,Deceased Donor Transplant,,"13,580","7,550","3,181",133,578,"1,359",718,9,52,0,0,0,0,0,0
+,Living Donor Transplant,,"1,538","1,472",44,0,19,0,3,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,9,6,1,1,0,1,0,0,0,0,0,0,0,0,0
+,
+,Deceased Donor Multi-Organ Tx,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,13,0,7,2,0,1,1,0,2,0,0,0,0,0,0
+,Transplanted in another country,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,157,131,15,2,4,4,1,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,13,6,0,7,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,42,0,0,0,42,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,155,149,0,6,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,3,0,0,3,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,166,125,17,2,6,4,7,2,3,0,0,0,0,0,0
+,Transferred to another center,,344,253,35,4,10,27,13,1,1,0,0,0,0,0,0
+,Died,,"2,841","1,982",493,17,115,150,66,4,14,0,0,0,0,0,0
+,Other,,"2,022","1,614",151,52,74,85,43,2,1,0,0,0,0,0,0
+,Condition Improved,,516,105,235,8,30,106,21,3,8,0,0,0,0,0,0
+,Too Sick to Transplant,,"1,950","1,596",169,20,58,65,38,1,3,0,0,0,0,0,0
+,Transplanted At Another Center,,"2,601","2,421",72,2,80,13,9,0,4,0,0,0,0,0,0
+South Dakota,All Removal Reason,,"4,454","2,833",828,136,176,260,203,9,9,0,0,0,0,0,0
+,Deceased Donor Transplant,,"1,846",934,455,58,71,164,156,3,5,0,0,0,0,0,0
+,Living Donor Transplant,,553,533,18,0,2,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,4,0,4,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,40,23,14,0,1,2,0,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,9,0,0,9,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,30,0,0,0,30,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,61,54,0,7,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,14,0,0,14,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,74,53,11,3,2,3,2,0,0,0,0,0,0,0,0
+,Transferred to another center,,124,84,17,3,5,10,4,1,0,0,0,0,0,0,0
+,Died,,491,304,94,9,19,39,22,3,1,0,0,0,0,0,0
+,Other,,405,284,59,24,15,14,6,2,1,0,0,0,0,0,0
+,Condition Improved,,96,20,55,0,0,16,4,0,1,0,0,0,0,0,0
+,Too Sick to Transplant,,434,335,70,5,9,9,6,0,0,0,0,0,0,0,0
+,Transplanted At Another Center,,267,206,31,3,20,3,3,0,1,0,0,0,0,0,0
+State unassigned,All Removal Reason,,"9,750","4,857","2,767",180,199,890,602,33,222,0,0,0,0,0,0
+,Deceased Donor Transplant,,"4,201","1,287","1,555",99,109,620,364,4,163,0,0,0,0,0,0
+,Living Donor Transplant,,691,551,128,0,3,0,9,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,5,3,0,0,0,1,1,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,14,7,0,5,0,0,0,0,2,0,0,0,0,0,0
+,
+,Patient died during TX procedure,,7,0,4,1,0,1,0,0,1,0,0,0,0,0,0
+,Transplanted in another country,,109,85,21,0,0,3,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,261,121,117,3,0,11,4,1,4,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,6,0,0,0,6,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,29,26,0,3,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,23,21,1,0,0,0,0,0,1,0,0,0,0,0,0
+,Refused transplant,,123,94,14,2,3,2,3,0,5,0,0,0,0,0,0
+,Transferred to another center,,248,165,44,2,7,12,15,1,2,0,0,0,0,0,0
+,Died,,"1,499",920,311,8,26,116,92,11,15,0,0,0,0,0,0
+,Other,,"1,442","1,018",234,40,24,45,63,7,11,0,0,0,0,0,0
+,Condition Improved,,243,22,143,7,1,42,16,5,7,0,0,0,0,0,0
+,Too Sick to Transplant,,562,340,140,6,5,29,30,4,8,0,0,0,0,0,0
+,Transplanted At Another Center,,284,196,55,4,13,8,5,0,3,0,0,0,0,0,0
+Tennessee,All Removal Reason,,"30,885","18,990","6,327",272,661,"3,235","1,272",48,80,0,0,0,0,0,0
+,Deceased Donor Transplant,,"17,069","8,598","4,505",149,429,"2,308","1,017",25,38,0,0,0,0,0,0
+,Living Donor Transplant,,"2,304","2,217",84,0,3,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,9,4,3,0,0,2,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,5,4,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,25,0,18,0,0,5,2,0,0,0,0,0,0,0,0
+,Transplanted in another country,,12,12,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,223,171,30,5,2,11,1,0,3,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,33,0,0,0,33,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,173,152,0,21,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,25,23,0,0,1,0,1,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,3,0,0,3,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,252,166,37,7,6,31,4,0,1,0,0,0,0,0,0
+,Transferred to another center,,683,571,54,5,9,35,6,3,0,0,0,0,0,0,0
+,Died,,"3,127","2,148",524,15,53,253,105,13,16,0,0,0,0,0,0
+,Other,,"1,946","1,364",286,33,41,160,55,4,3,0,0,0,0,0,0
+,Condition Improved,,613,106,261,11,4,193,26,0,12,0,0,0,0,0,0
+,Too Sick to Transplant,,"2,838","2,064",449,16,37,218,48,2,4,0,0,0,0,0,0
+,Transplanted At Another Center,,"1,537","1,383",75,7,42,19,7,1,3,0,0,0,0,0,0
+Texas,All Removal Reason,,"148,456","91,159","34,626",920,"2,989","11,251","6,925",215,318,0,0,2,0,0,51
+,Deceased Donor Transplant,,"65,652","32,184","17,858",409,"1,623","7,882","5,380",112,201,0,0,1,0,0,2
+,Living Donor Transplant,,"13,893","12,991",824,0,19,0,14,0,1,0,0,0,0,0,44
+,Deceased Donor Emergency Tx,,14,5,5,1,0,2,0,1,0,0,0,0,0,0,0
+,
+,Deceased Donor Multi-Organ Tx,,15,6,0,9,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,46,2,36,0,1,6,1,0,0,0,0,0,0,0,0
+,Transplanted in another country,,98,95,3,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,"2,016","1,539",372,20,17,33,33,0,2,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,118,32,0,86,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,192,0,0,0,192,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,13,0,0,0,13,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,684,636,0,48,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,27,18,6,0,1,2,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,18,0,0,18,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,8,8,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,"1,375","1,016",218,25,14,57,42,1,2,0,0,0,0,0,0
+,Transferred to another center,,"3,712","2,802",563,9,82,155,91,4,6,0,0,0,0,0,0
+,Died,,"16,779","10,364","4,034",47,247,"1,288",707,36,56,0,0,0,0,0,0
+,Other,,"14,769","10,334","3,086",157,283,609,259,22,13,0,0,1,0,0,5
+,Condition Improved,,"3,160",485,"1,819",18,19,658,120,18,23,0,0,0,0,0,0
+,Too Sick to Transplant,,"13,835","9,193","3,672",43,145,518,240,19,5,0,0,0,0,0,0
+,Transplanted At Another Center,,"12,032","9,449","2,130",30,333,41,38,2,9,0,0,0,0,0,0
+Utah,All Removal Reason,,"10,003","5,124","2,985",105,317,998,445,6,23,0,0,0,0,0,0
+,Deceased Donor Transplant,,"6,241","2,740","2,017",68,248,775,375,3,15,0,0,0,0,0,0
+,Living Donor Transplant,,"1,355","1,202",144,0,6,0,3,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,5,3,0,1,0,1,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,5,0,4,0,0,1,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,49,36,10,0,1,2,0,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,9,7,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,8,0,0,0,8,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,40,40,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,63,37,13,3,1,7,2,0,0,0,0,0,0,0,0
+,Transferred to another center,,169,97,41,1,2,24,3,0,1,0,0,0,0,0,0
+,Died,,669,292,254,4,13,68,34,2,2,0,0,0,0,0,0
+,Other,,517,288,153,18,18,23,14,1,2,0,0,0,0,0,0
+,Condition Improved,,238,18,167,3,1,46,3,0,0,0,0,0,0,0,0
+,Too Sick to Transplant,,500,299,131,2,19,39,9,0,1,0,0,0,0,0,0
+,Transplanted At Another Center,,127,60,51,1,0,11,2,0,2,0,0,0,0,0,0
+Vermont,All Removal Reason,,"2,426","1,286",665,73,88,170,141,1,2,0,0,0,0,0,0
+,Deceased Donor Transplant,,"1,100",497,307,31,44,134,85,0,2,0,0,0,0,0,0
+,Living Donor Transplant,,289,249,35,0,4,0,1,0,0,0,0,0,0,0,0
+,
+,Deceased Donor Multi-Organ Tx,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,40,20,18,2,0,0,0,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,3,0,0,0,3,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,19,16,0,3,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,36,16,12,4,2,2,0,0,0,0,0,0,0,0,0
+,Transferred to another center,,103,75,11,4,6,3,4,0,0,0,0,0,0,0,0
+,Died,,254,101,105,3,5,16,23,1,0,0,0,0,0,0,0
+,Other,,187,106,48,16,11,1,5,0,0,0,0,0,0,0,0
+,Condition Improved,,69,12,42,4,2,4,5,0,0,0,0,0,0,0,0
+,Too Sick to Transplant,,223,115,72,4,6,10,16,0,0,0,0,0,0,0,0
+,Transplanted At Another Center,,98,75,15,1,5,0,2,0,0,0,0,0,0,0,0
+Virginia,All Removal Reason,,"47,434","29,941","8,872",971,"1,345","3,913","2,153",40,199,0,0,0,0,0,0
+,Deceased Donor Transplant,,"22,094","11,593","5,231",278,748,"2,539","1,559",20,126,0,0,0,0,0,0
+,Living Donor Transplant,,"5,357","4,786",559,0,8,0,3,0,1,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,3,1,1,1,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,9,5,0,3,0,0,0,1,0,0,0,0,0,0,0
+,Patient died during TX procedure,,22,1,16,0,0,5,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,37,33,3,0,1,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,697,555,93,14,7,10,16,0,2,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,54,15,0,39,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,148,0,0,0,148,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,4,0,0,0,4,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,632,423,0,209,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,14,9,2,0,1,1,1,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,88,0,0,88,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,421,308,53,20,8,11,17,0,4,0,0,0,0,0,0
+,Transferred to another center,,"1,146",845,125,16,30,85,43,1,1,0,0,0,0,0,0
+,Died,,"5,726","3,634","1,139",66,107,503,240,9,28,0,0,0,0,0,0
+,Other,,"4,126","3,039",483,154,113,227,89,4,17,0,0,0,0,0,0
+,Condition Improved,,961,108,504,9,7,265,52,5,11,0,0,0,0,0,0
+,Too Sick to Transplant,,"2,940","2,109",405,46,64,236,75,0,5,0,0,0,0,0,0
+,Transplanted At Another Center,,"2,953","2,475",258,28,99,31,58,0,4,0,0,0,0,0,0
+Washington,All Removal Reason,,"24,859","14,318","5,931",217,759,"2,258","1,280",32,64,0,0,0,0,0,0
+,Deceased Donor Transplant,,"14,608","7,503","3,709",96,485,"1,752","1,019",20,24,0,0,0,0,0,0
+,Living Donor Transplant,,"2,381","2,229",143,0,9,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,16,16,0,0,0,0,0,0,0,0,0,0,0,0,0
+,
+,Patient died during TX procedure,,17,0,12,0,0,5,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,10,10,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,156,115,35,0,4,1,1,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,22,7,0,15,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,28,0,0,0,28,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,109,100,0,9,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,2,0,0,0,0,1,1,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,11,0,0,11,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,213,119,60,8,6,11,5,0,4,0,0,0,0,0,0
+,Transferred to another center,,554,444,50,5,18,24,11,0,2,0,0,0,0,0,0
+,Died,,"2,182","1,289",502,13,67,181,111,6,13,0,0,0,0,0,0
+,Other,,"1,755",996,495,32,77,89,54,4,8,0,0,0,0,0,0
+,Condition Improved,,569,101,329,3,11,92,24,1,8,0,0,0,0,0,0
+,Too Sick to Transplant,,"1,853","1,140",505,20,44,93,47,1,3,0,0,0,0,0,0
+,Transplanted At Another Center,,372,248,91,5,10,9,7,0,2,0,0,0,0,0,0
+West Virginia,All Removal Reason,,"9,138","4,913","2,364",145,250,741,666,16,43,0,0,0,0,0,0
+,Deceased Donor Transplant,,"4,758","2,224","1,312",59,129,491,514,8,21,0,0,0,0,0,0
+,Living Donor Transplant,,714,549,160,0,4,0,1,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,6,0,6,0,0,0,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,90,49,30,1,2,6,1,1,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,3,2,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,26,0,0,0,26,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,56,47,0,9,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,7,0,0,7,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,78,38,20,8,2,4,5,0,1,0,0,0,0,0,0
+,Transferred to another center,,146,105,15,4,4,14,4,0,0,0,0,0,0,0,0
+,Died,,"1,208",612,369,15,34,98,67,3,10,0,0,0,0,0,0
+,Other,,629,380,141,28,16,32,24,3,5,0,0,0,0,0,0
+,Condition Improved,,241,48,107,4,4,54,18,1,5,0,0,0,0,0,0
+,Too Sick to Transplant,,603,360,165,4,7,38,28,0,1,0,0,0,0,0,0
+,Transplanted At Another Center,,564,495,37,4,20,4,4,0,0,0,0,0,0,0,0
+Wisconsin,All Removal Reason,,"30,729","17,000","7,003",571,"1,372","3,121","1,546",60,56,0,0,0,0,0,0
+,Deceased Donor Transplant,,"15,347","6,399","4,298",393,937,"2,101","1,163",22,34,0,0,0,0,0,0
+,Living Donor Transplant,,"3,757","3,615",124,1,13,0,3,0,1,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,7,6,1,0,0,0,0,0,0,0,0,0,0,0,0
+,
+,Deceased Donor Multi-Organ Tx,,17,6,0,8,0,0,0,0,3,0,0,0,0,0,0
+,Patient died during TX procedure,,31,0,23,0,0,8,0,0,0,0,0,0,0,0,0
+,Transplanted in another country,,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,286,219,51,6,4,5,1,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,22,11,0,11,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,70,0,0,0,70,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Pancr,,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,216,204,0,12,0,0,0,0,0,0,0,0,0,0,0
+,Medically Unsuitable,,10,2,6,0,0,2,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,5,0,0,5,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Pancreas Alon,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,289,172,70,10,9,22,6,0,0,0,0,0,0,0,0
+,Transferred to another center,,386,245,49,6,16,50,20,0,0,0,0,0,0,0,0
+,Died,,"2,901","1,615",663,18,81,342,154,21,7,0,0,0,0,0,0
+,Other,,"2,046","1,261",449,60,73,131,62,8,2,0,0,0,0,0,0
+,Condition Improved,,"1,092",155,603,13,9,266,38,5,3,0,0,0,0,0,0
+,Too Sick to Transplant,,"2,170","1,353",514,15,48,175,59,2,4,0,0,0,0,0,0
+,Transplanted At Another Center,,"2,073","1,734",152,13,111,19,40,2,2,0,0,0,0,0,0
+Wyoming,All Removal Reason,,"2,008","1,066",532,37,72,158,135,2,6,0,0,0,0,0,0
+,Deceased Donor Transplant,,"1,001",414,294,15,46,126,104,1,1,0,0,0,0,0,0
+,Living Donor Transplant,,258,229,29,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Emergency Tx,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Deceased Donor Multi-Organ Tx,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+,Patient died during TX procedure,,4,0,3,0,0,0,1,0,0,0,0,0,0,0,0
+,Transplanted in another country,,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+,Unable to contact candidate,,28,18,10,0,0,0,0,0,0,0,0,0,0,0,0
+,"Waiting for KP, will not Accept Isol. Or",,2,1,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for Isol Organ; recvd Kidne,,8,0,0,0,8,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd KP,,34,30,0,4,0,0,0,0,0,0,0,0,0,0,0
+,Also Waiting for KP; recvd Kidney Alone,,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+,Refused transplant,,15,13,1,1,0,0,0,0,0,0,0,0,0,0,0
+,Transferred to another center,,54,39,6,2,1,2,3,0,1,0,0,0,0,0,0
+,Died,,212,106,69,2,6,13,14,1,1,0,0,0,0,0,0
+,Other,,123,89,17,4,5,5,3,0,0,0,0,0,0,0,0
+,Condition Improved,,68,11,48,2,0,4,1,0,2,0,0,0,0,0,0
+,Too Sick to Transplant,,125,66,40,4,3,5,6,0,1,0,0,0,0,0,0
+,Transplanted At Another Center,,72,48,14,1,3,3,3,0,0,0,0,0,0,0,0

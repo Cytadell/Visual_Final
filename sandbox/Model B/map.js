@@ -10,6 +10,13 @@ const residenceCategories = [
   { key: "outOfState", label: "Out of state" },
   { key: "unassigned", label: "Unassigned" }
 ];
+const transplantRemovalReasons = [
+  "Deceased Donor Transplant",
+  "Living Donor Transplant",
+  "Deceased Donor Emergency Tx",
+  "Deceased Donor Multi-Organ Tx",
+  "Transplanted in another country"
+];
 const calloutPositions = new Map([
   ["Vermont", [867, 102]],
   ["New Hampshire", [902, 86]],
@@ -48,6 +55,22 @@ const metrics = {
     countLabel: " donors",
     legendLabel: "Donors",
     palette: ["#fff7e8", "#ffdc96", "#eaa343", "#b9651c", "#713608"]
+  },
+  transplanted: {
+    label: "Received a transplant",
+    description: "Cumulative waitlist removals by candidate home state for recorded living- or deceased-donor transplants, including transplants abroad. The separate “Transplanted At Another Center” category is omitted to limit duplicate counting.",
+    populationLabel: "home-state residents",
+    countLabel: " transplant removals",
+    legendLabel: "Transplant removals",
+    palette: ["#eef6ff", "#c1defa", "#6ba7df", "#2e6eb5", "#10376d"]
+  },
+  adverseOutcome: {
+    label: "Died waiting or medically removed",
+    description: "Cumulative waitlist removals by candidate home state for death while waiting, being too sick to transplant, or being medically unsuitable.",
+    populationLabel: "home-state residents",
+    countLabel: " death or medical removals",
+    legendLabel: "Death or medical removals",
+    palette: ["#fff1ed", "#ffc1b5", "#f17360", "#bd302b", "#730d1b"]
   }
 };
 const formatCount = new Intl.NumberFormat("en-US");
@@ -64,23 +87,33 @@ async function loadMap() {
 
   const dataRoot = "../../data_collection/";
   try {
-    const [population, locations, totals, residence, donorCountsByState] = await Promise.all([
+    const [population, locations, totals, residence, donorCountsByState, removalOutcomesByState] = await Promise.all([
       d3.csv("assets/population-2025.csv", row => ({ ...row, population: Number(row.population) })),
       d3.csv(dataRoot + "transplant_center_coordinates.csv"),
       d3.text(dataRoot + "Waitlist___Organ_by_Transplant_Center.csv"),
       d3.text(dataRoot + "Waitlist___Organ_by_Transplant_Center,_Candidate_State_of_Residence (1).csv"),
-      d3.text(dataRoot + "Donor___Donor_Mechanism_of_Death_by_Donor_State_of_Residence.csv")
-        .then(readDonorCounts)
-        .catch(error => {
-          console.error(error);
-          return null;
-        })
+      loadOptionalTable(dataRoot + "Donor___Donor_Mechanism_of_Death_by_Donor_State_of_Residence.csv", readDonorCounts),
+      loadOptionalTable(
+        dataRoot + "Waitlist_Removals___Organ_by_Candidate_State_of_Residence,_Removal_Reason.csv",
+        readRemovalOutcomes
+      )
     ]);
-    drawMap(population, summarizeWaitlists(population, locations, totals, residence), donorCountsByState);
+    drawMap(population, summarizeWaitlists(population, locations, totals, residence), {
+      donorCountsByState, removalOutcomesByState
+    });
     statusMessage.hidden = true;
   } catch (error) {
     statusMessage.textContent = "The map could not load. Check that the local waitlist, center, and population files are available.";
     console.error(error);
+  }
+}
+
+async function loadOptionalTable(url, parse) {
+  try {
+    return parse(await d3.text(url));
+  } catch (error) {
+    console.error(error);
+    return null;
   }
 }
 
@@ -106,6 +139,38 @@ function readCount(cell) {
   if (!digits || !/^\d+$/.test(digits)) return undefined;
   const count = Number(digits);
   return Number.isSafeInteger(count) ? count : undefined;
+}
+
+function readRemovalOutcomes(csv) {
+  const { organs, rows, columns } = readOrganTable(csv);
+  const rowsByState = new Map();
+  let state;
+  for (const row of rows) {
+    const name = row[0]?.trim();
+    const reason = row[1]?.trim();
+    if (name) state = name;
+    if (!state || !reason) continue;
+    if (!rowsByState.has(state)) rowsByState.set(state, new Map());
+    rowsByState.get(state).set(reason, row);
+  }
+
+  return new Map(Array.from(rowsByState, ([name, reasons]) => {
+    const outcomesByOrgan = new Map(organs.map(organ => {
+      const column = columns.get(organ);
+      if (readCount(reasons.get("All Removal Reason")?.[column]) === undefined) return [organ, undefined];
+      // This export omits reasons with zero removals for a state.
+      const count = reason => reasons.has(reason) ? readCount(reasons.get(reason)[column]) : 0;
+      const diedWaiting = count("Died");
+      const medicallyRemoved = sumCounts([count("Too Sick to Transplant"), count("Medically Unsuitable")]);
+      return [organ, {
+        transplanted: sumCounts(transplantRemovalReasons.map(count)),
+        adverseOutcome: sumCounts([diedWaiting, medicallyRemoved]),
+        diedWaiting,
+        medicallyRemoved
+      }];
+    }));
+    return [name, outcomesByOrgan];
+  }));
 }
 
 function summarizeWaitlists(population, locations, totalsCsv, residenceCsv) {
@@ -222,7 +287,7 @@ function readResidenceBreakdown(group, column, total) {
   return breakdown;
 }
 
-function drawMap(population, { organs, countsByState, centersByState }, donorCountsByState) {
+function drawMap(population, { organs, countsByState, centersByState }, { donorCountsByState, removalOutcomesByState }) {
   const map = d3.select(svg);
   const geography = map.append("g");
   const states = topojson.feature(waitlistTopology, waitlistTopology.objects.states);
@@ -406,29 +471,38 @@ function drawMap(population, { organs, countsByState, centersByState }, donorCou
     const metric = metricFilter.querySelector("input:checked").value;
     const { label, description, palette, populationLabel, countLabel, legendLabel = "Candidates" } = metrics[metric];
     const showDonors = metric === "donorResidence";
+    const showRemovals = metric === "transplanted" || metric === "adverseOutcome";
     organFilter.disabled = showDonors;
     organFilterNote.hidden = !showDonors;
     const rateUnit = " per 100,000 " + (populationLabel ?? "residents");
     const organ = organFilter.querySelector("input:checked").value;
     values = new Map(regions.map(region => {
       const name = region.name;
-      const count = showDonors ? donorCountsByState?.get(name) : countsByState.get(name)?.get(organ)?.[metric];
+      const outcome = showRemovals ? removalOutcomesByState?.get(name)?.get(organ) : undefined;
+      const count = showDonors ? donorCountsByState?.get(name)
+        : (showRemovals ? outcome?.[metric] : countsByState.get(name)?.get(organ)?.[metric]);
       const population = populationByName.get(name);
       const rate = count !== undefined && population > 0 ? count * 100000 / population : undefined;
       const summary = rate === undefined
         ? "Data unavailable"
         : formatCount.format(count) + (countLabel ?? " waitlisted") + " · " + formatRate.format(rate) + rateUnit;
       const heading = showDonors ? name : name + " · " + (organ === "All Organs" ? "All organs" : organ);
-      return [region, { rate, description: heading
-        + "\n" + label + "\n" + summary + "\n" + centerCountLabel(region.centers.length) }];
+      const lines = [heading, label, summary];
+      if (metric === "adverseOutcome" && count !== undefined) {
+        lines.push(formatCount.format(outcome.diedWaiting) + " died waiting");
+        lines.push(formatCount.format(outcome.medicallyRemoved) + " medically removed");
+      }
+      lines.push(centerCountLabel(region.centers.length));
+      return [region, { rate, description: lines.join("\n") }];
     }));
 
     const rates = Array.from(values.values(), value => value.rate);
     const maxRate = d3.max(rates) ?? 0;
-    const minRate = showDonors ? d3.min(rates) ?? 0 : 0;
+    const useObservedRange = showDonors || showRemovals;
+    const minRate = useObservedRange ? d3.min(rates) ?? 0 : 0;
     const hasRange = maxRate > minRate;
-    // Waitlist rates cluster near zero. Donor rates use their observed range.
-    const intensity = showDonors
+    // Waitlist rates cluster near zero. Cumulative rates use their observed range.
+    const intensity = useObservedRange
       ? d3.scaleLinear()
       : d3.scaleSymlog().constant(maxRate ? d3.median(rates.filter(rate => rate > 0)) / 8 : 1);
     intensity.domain([minRate, hasRange ? maxRate : minRate + 1]);
@@ -448,7 +522,10 @@ function drawMap(population, { organs, countsByState, centersByState }, donorCou
     legendMin.textContent = formatRate.format(minRate);
     legendMiddle.textContent = hasRange ? formatRate.format(intensity.invert(0.5)) : "";
     legendMax.textContent = hasRange ? formatRate.format(maxRate) : "";
-    mapDescription.textContent = showDonors && !donorCountsByState ? "Donor data could not load." : description;
+    let mapNote = description;
+    if (showDonors && !donorCountsByState) mapNote = "Donor data could not load.";
+    if (showRemovals && !removalOutcomesByState) mapNote = "Waitlist removal data could not load.";
+    mapDescription.textContent = mapNote;
     hideTooltip();
     updateComparisons();
   }
