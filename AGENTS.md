@@ -32,6 +32,12 @@ The [production map](production/index.html) colors states and Puerto Rico by the
 
 Users can preview a state and save up to four states for comparison. Comparison cards show local transplant centers, with marker sizes based on each center’s waitlist count for the selected organ. The patient residence panel shows in-state, out-of-state, and unassigned counts for the selected states and their centers. Residence percentages use candidates with known residence.
 
+### Model B prototype
+
+[Model B](sandbox/Model%20B/index.html) builds on Model A and adds **Residents listed out of state**. This mode groups waitlist records by the candidate’s home state and shows listings at centers in other states per 100,000 home-state residents. It follows the organ filter and uses the July 2025 population estimates. A candidate listed at multiple centers may appear in multiple records.
+
+Model B’s fourth map mode, **Donor state of residence**, shows cumulative donor counts per 100,000 home-state residents using the July 2025 population estimates. State tooltips include the raw donor count. The donor export combines all organs, so the organ filter is disabled in this mode. The map’s geography is the donor’s home state.
+
 ### Data and earlier work
 
 | Data or prototype | How it is used |
@@ -40,13 +46,15 @@ Users can preview a state and save up to four states for comparison. Comparison 
 | Waitlist totals by transplant center and breakdowns by candidate residence | Drives Model A’s state rates, comparison cards, and residence panel. |
 | Transplant center coordinates | Places center markers in both maps. The CSV also records coordinate methods and sources. |
 | July 2025 population estimates | Provides the denominator for Model A’s state rates. |
-| Waiting times, waitlist removals, and donor mechanism of death | CSV exports are collected in [data_collection/](data_collection/) and available for future views. |
+| Donor mechanism of death by donor state of residence | The All Mechanisms column provides cumulative counts for Model B’s donor-residence map. |
+| Waiting times, waitlist removals, and donor mechanism of death by donation service area | CSV exports are collected in [data_collection/](data_collection/) and available for future views. |
 | [MapLab](sandbox/MapLab/openMe.html) | Earlier D3 county drought map kept in the sandbox as a reference. |
 
 The December 3 commits added the production map, refined its controls and layout, and then added transplant center locations and the separate Model A prototype.
 
 ## Open work
 
+- See the **TODO Change Notes** list in the [README](README).
 - Fill the production statistics panel and decide which Model A features belong in the final experience.
 - Keep the two geographic definitions clear in labels and tooltips. Production reports counts by candidate home state. Model A reports rates by transplant center state using that state’s population.
 - Decide whether the waiting-time, removal, or donor exports will support any additional views in the final project.
@@ -61,3 +69,4 @@ python -m http.server 8000
 
 - [Open the production map](http://localhost:8000/production/)
 - [Open Model A](http://localhost:8000/sandbox/Model%20A/)
+- [Open Model B](http://localhost:8000/sandbox/Model%20B/)
