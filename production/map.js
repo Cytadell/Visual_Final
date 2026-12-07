@@ -3,7 +3,9 @@ const tooltip = document.querySelector("#state-tooltip");
 const metricFilter = document.querySelector("#metric-filter");
 const organFilter = document.querySelector("#organ-filter");
 const statusMessage = document.querySelector("#map-status");
-const displayedOrgans = ["Kidney", "Liver", "Heart", "Lung"];
+const individualOrgans = ["Kidney", "Liver", "Heart", "Lung"];
+const allOrgans = "All";
+const displayedOrgans = [allOrgans, ...individualOrgans];
 const residenceCategories = [
   { key: "inState", label: "In state" },
   { key: "outOfState", label: "Out of state" }
@@ -23,20 +25,19 @@ const calloutPositions = new Map([
 const metrics = {
   total: {
     label: "Total waitlist",
-    description: "Counts everyone listed at centers in each state, regardless of residence.",
+    description: "Waitlists at centers in each state include residents and nonresidents.",
     palette: ["#f7f1ff", "#d9c1fa", "#a477e3", "#6e36ad", "#350866"]
   },
   outOfState: {
     label: "Out-of-state waitlist",
-    description: "Counts people listed at centers in each state whose known residence is elsewhere.",
+    description: "Waitlists at centers in each state count people who live in another state.",
     palette: ["#fff1f7", "#f8b0d5", "#e65ba7", "#b91b77", "#70033c"]
   },
   residentOutOfState: {
     label: "Residents listed out of state",
-    description: "Colors each home state by its residents’ waitlist records at centers in other states. A person listed at multiple centers may be counted more than once.",
+    description: "Out-of-state listings by residents’ home state. People can count more than once.",
     populationLabel: "home-state residents",
     countLabel: " waitlist records",
-    legendLabel: "Listings",
     palette: ["#edf9f6", "#afe3d7", "#52b9a6", "#177c74", "#06403d"]
   }
 };
@@ -141,18 +142,25 @@ function summarizeWaitlists(population, locations, totalsCsv, residenceCsv) {
   const centersByState = d3.group(centersByCode.values(), center => center.state);
   for (const center of centersByCode.values()) {
     const row = totalsByCenter.get(center.code);
-    center.waitlist = new Map(displayedOrgans.map(organ => [organ, readCount(row?.[totals.columns.get(organ)])]));
+    center.waitlist = new Map(individualOrgans.map(organ => [organ, readCount(row?.[totals.columns.get(organ)])]));
+    center.waitlist.set(allOrgans, sumCounts([...center.waitlist.values()]));
     const group = residenceByCenter.get(center.code);
-    center.residence = new Map(displayedOrgans.map(organ => [
+    center.residence = new Map(individualOrgans.map(organ => [
       organ, readResidenceBreakdown(group, residence.columns.get(organ), center.waitlist.get(organ))
     ]));
+    const breakdowns = [...center.residence.values()];
+    if (breakdowns.every(Boolean)) {
+      center.residence.set(allOrgans, Object.fromEntries(residenceCategories.map(({ key }) => [
+        key, sumCounts(breakdowns.map(counts => counts[key]))
+      ])));
+    }
   }
 
   // Each cross-state row belongs to the center state in the destination view
   // and to the candidate's residence in the origin view.
   const outOfStateRows = Array.from(residenceByCenter.values()).flatMap(group => group.outOfState);
   const originCountsByOrgan = new Map();
-  for (const organ of displayedOrgans) {
+  for (const organ of individualOrgans) {
     // An incomplete center breakdown can omit listings from any origin.
     if (Array.from(centersByCode.values()).some(center => !center.residence.get(organ))) continue;
     const column = residence.columns.get(organ);
@@ -171,10 +179,12 @@ function summarizeWaitlists(population, locations, totalsCsv, residenceCsv) {
       const breakdown = Object.fromEntries(residenceCategories.map(({ key }) => [
         key, sumCounts(breakdowns.map(counts => counts?.[key]))
       ]));
-      const originCounts = originCountsByOrgan.get(organ);
       countsByOrgan.set(organ, {
         total: sumCounts(centerTotals),
-        residentOutOfState: originCounts ? (originCounts.get(name) ?? 0) : undefined,
+        residentOutOfState: sumCounts((organ === allOrgans ? individualOrgans : [organ]).map(sourceOrgan => {
+          const originCounts = originCountsByOrgan.get(sourceOrgan);
+          return originCounts ? (originCounts.get(name) ?? 0) : undefined;
+        })),
         ...breakdown
       });
     }
@@ -222,22 +232,50 @@ function drawMap(population, { countsByState, centersByState }) {
   geography.append("text").attr("class", "map-inset-label")
     .attr("x", 933.5).attr("y", 603).attr("text-anchor", "middle").text("Puerto Rico");
 
-  document.querySelector("#organ-options").replaceChildren(...displayedOrgans.map((organ, index) => {
+  const organIcons = { All: "body", Kidney: "kidneys", Liver: "liver", Heart: "heart-organ", Lung: "lungs" };
+  // Keep a simple outline visible while the SVG files load or if they are unavailable.
+  const fallbackIcons = {
+    All: "M12 10v6m-5 6 2-6V9m6 0v7l2 6M4 13l2-5h12l2 5M14 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
+    Kidney: "M7 4c4 0 4 5 2 7s0 5-3 6C1 18 1 4 7 4Zm10 0c-4 0-4 5-2 7s0 5 3 6c5 1 5-13-1-13ZM9 11c2 0 2 3 2 8m4-8c-2 0-2 3-2 8",
+    Liver: "M3 9c1-4 5-5 9-4l9 1c2 0 2 3 0 4l-5 2c-3 1-4 6-9 7-3 1-5-1-4-4Zm10-4c-1 3-1 6 2 8",
+    Heart: "M8 8V4c0-2 4-2 4 0v3m2 1V5c0-2 4-2 4 0v5M7 8c-4 3-3 8 1 11l5 3c4 0 7-5 7-8 0-5-6-7-10-6Zm4 2c2 1 3 3 2 6",
+    Lung: "M12 3v6m0 0-4 4m4-4 4 4M8 6C4 5 2 13 2 17c0 3 6 2 7 0V7c0-1-1-1-1-1Zm8 0c4-1 6 7 6 11 0 3-6 2-7 0V7c0-1 1-1 1-1Z"
+  };
+  const svgNamespace = "http://www.w3.org/2000/svg";
+  document.querySelector("#organ-options").replaceChildren(...displayedOrgans.map(organ => {
     const label = document.createElement("label");
     const input = document.createElement("input");
     input.type = "radio";
     input.name = "organ";
     input.value = organ;
-    input.checked = index === 0;
-    label.append(input, document.createTextNode(organ));
+    input.checked = organ === allOrgans;
+    if (organ === allOrgans) {
+      const scope = "Combines Kidney, Liver, Heart, and Lung listings.";
+      label.title = scope;
+      input.setAttribute("aria-description", scope);
+    }
+    const fallback = document.createElementNS(svgNamespace, "svg");
+    fallback.setAttribute("viewBox", "0 0 24 24");
+    fallback.setAttribute("aria-hidden", "true");
+    const outline = document.createElementNS(svgNamespace, "path");
+    outline.setAttribute("d", fallbackIcons[organ]);
+    fallback.append(outline);
+    label.append(input, fallback, document.createTextNode(organ));
+
+    const icon = new Image();
+    icon.alt = "";
+    icon.addEventListener("load", () => fallback.replaceWith(icon), { once: true });
+    icon.src = `assets/organ-icons/${organIcons[organ]}.svg`;
     return label;
   }));
 
   const legendScale = document.querySelector(".legend-scale");
-  const legendTitle = document.querySelector("#legend-title");
   const legendMiddle = document.querySelector("#legend-middle");
   const legendMax = document.querySelector("#legend-max");
-  const mapDescription = document.querySelector("#map-description");
+  const descriptions = d3.select("#map-description").selectAll("p")
+    .data(Object.entries(metrics))
+    .join("p")
+    .text(([, { description }]) => description);
   const cardList = d3.select("#comparison-cards");
   const savedStates = new Set();
   const maxCenterWaitlistByOrgan = new Map(displayedOrgans.map(organ => [
@@ -376,9 +414,10 @@ function drawMap(population, { countsByState, centersByState }) {
 
   function updateMap() {
     const metric = metricFilter.querySelector("input:checked").value;
-    const { label, description, palette, populationLabel, countLabel, legendLabel = "Candidates" } = metrics[metric];
-    const rateUnit = " per 100,000 " + (populationLabel ?? "residents");
     const organ = organFilter.querySelector("input:checked").value;
+    const combined = organ === allOrgans;
+    const { label, palette, populationLabel, countLabel = combined ? " waitlist records" : " waitlisted" } = metrics[metric];
+    const rateUnit = " per 100,000 " + (populationLabel ?? "residents");
     values = new Map(regions.map(region => {
       const name = region.name;
       const count = countsByState.get(name)?.get(organ)?.[metric];
@@ -386,7 +425,7 @@ function drawMap(population, { countsByState, centersByState }) {
       const rate = count !== undefined && population > 0 ? count * 100000 / population : undefined;
       const summary = rate === undefined
         ? "Data unavailable"
-        : formatCount.format(count) + (countLabel ?? " waitlisted") + " · " + formatRate.format(rate) + rateUnit;
+        : formatCount.format(count) + countLabel + " · " + formatRate.format(rate) + rateUnit;
       const heading = name + " · " + organ;
       const lines = [heading, label, summary, centerCountLabel(region.centers.length)];
       return [region, { rate, description: lines.join("\n") }];
@@ -420,10 +459,9 @@ function drawMap(population, { countsByState, centersByState }) {
     legendScale.style.background = hasRange
       ? "linear-gradient(90deg, " + palette.join(", ") + ")"
       : color(0);
-    legendTitle.textContent = legendLabel + rateUnit;
     legendMiddle.textContent = hasRange ? formatRate.format(linear.invert(0.5)) : "";
     legendMax.textContent = hasRange ? formatRate.format(maxRate) : "";
-    mapDescription.textContent = description;
+    descriptions.classed("is-active", ([key]) => key === metric);
     hideTooltip();
     updateComparisons();
   }
@@ -439,7 +477,10 @@ function drawMap(population, { countsByState, centersByState }) {
 }
 
 function renderResidenceSidebar(savedStates, countsByState, organ) {
-  const sidebar = d3.select("#residence-panel").property("hidden", savedStates.size === 0);
+  const sidebar = d3.select("#residence-panel");
+  const isEmpty = savedStates.size === 0;
+  sidebar.select(".residence-placeholder").property("hidden", !isEmpty);
+  sidebar.select(".residence-details").property("hidden", isEmpty);
   sidebar.select(".residence-organ").text(organ);
   const summaries = sidebar.select(".residence-states").selectAll(".residence-state")
     .data(savedStates, state => state.name)
@@ -493,8 +534,10 @@ function updateCenterResidenceRows(body, centers, organ) {
   const rows = body.selectAll("tr").data(ranked, ({ center }) => center.code)
     .join(enter => {
       const row = enter.append("tr");
-      row.append("th").attr("scope", "row").attr("title", ({ center }) => center.code)
-        .text(({ center }) => center.code.split("-", 1)[0]);
+      row.append("th").attr("scope", "row")
+        .append("span").attr("class", "center-residence-name")
+        .attr("title", ({ center }) => center.code + " · " + center.name)
+        .text(({ center }) => center.code.split("-", 1)[0] + " · " + center.name);
       return row;
     });
 
@@ -570,9 +613,10 @@ function drawDetailMap(card, region) {
 
 function updateCenterDots(card, organ, maxCount, isSaved) {
   const countFor = dot => dot.center.waitlist.get(organ);
+  const countLabel = organ === allOrgans ? " waitlist records" : " waitlisted";
   const describe = dot => {
     const count = countFor(dot);
-    return dot.center.name + " · " + (count === undefined ? "Waitlist unavailable" : formatCount.format(count) + " waitlisted");
+    return dot.center.name + " · " + (count === undefined ? "Waitlist unavailable" : formatCount.format(count) + countLabel);
   };
   // Give each dot a minimum visible size and scale its additional area by waitlist count.
   const minRadius = 2.7;

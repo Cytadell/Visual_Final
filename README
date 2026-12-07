@@ -12,18 +12,14 @@ scrollable (it should all fit on one window without full page scroll)
 make the smaller states more visable (or maybe just make the smaller
 states have colored dots)
 6. Cut down on repesentation of uncommon organs (only display kidney
-liver, heart, lung. figure out what to do with fused categories like
-kidney/pancreas and heart/lung)
+liver, heart, lung. remove all fused categories overall since
+they are mostly edge cases)
 7. The map has way more space than needed. Shift it to the left and
 give more space to the side bar. Have the sidebar take the whole side
 rather than be covered up by the bottom space for the indiviual state maps
 8. For the sidebar waitlist data, ignore unassigned (its too rare to be worth
 displaying)
 9. For the sidebar waitlist data, display each center by order of patients.
-Remove exact written values and replace them with sideways barchart (the length
-of the bar denoting number of patients.) *We need to come back on this to 
-decide how to best show scale and number of patients without overly relying on
-text
 10. Figure out why sometimes when you click on a state a box forms around
 it rather than around the states outline
 11. POSSIBLY IMPORTANT! One of the questions we want to answer on top of

@@ -1,8 +1,8 @@
 # Visual Final · Transplant waitlist visualization
 
-**Progress snapshot:** December 4, 2026 at 12:41 p.m. EST
+**Progress snapshot:** December 7, 2026
 
-**Code baseline:** `main` at `b91061d` (`Set 1`)
+**Code baseline:** Local `main` and the locally recorded `origin/main` at `b7c4c5e` (`Added updated fixees`). The updates below are in the working tree.
 
 ## Project overview
 
@@ -24,7 +24,15 @@ based on organ type.
 
 ### Production map
 
-The [production map](production/index.html) colors states and Puerto Rico by the number of waitlisted candidates who live there. The organ dropdown updates the shading and legend, and state tooltips show the counts. The map also shows transplant center locations and supports panning, zooming, and resetting the view. The layout reserves space for a statistics panel.
+The [production map](production/index.html) shows waitlist rates per 100,000 residents using July 2025 population estimates. **Total waitlist** and **Out-of-state waitlist** group listings by transplant center state. **Residents listed out of state** groups cross-state listings by the candidate’s home state. Select states to compare transplant centers and view their patient residence breakdowns.
+
+### Working tree updates since `b7c4c5e`
+
+- **Organ selector.** Restored **All** as the default. It sums listings from Kidney, Liver, Heart, and Lung across the map, comparison cards, and sidebar. The rounded radio buttons have larger labels and icons. The standalone Health Icons SVGs live in [production/assets/organ-icons/](production/assets/organ-icons/). Each button shows a simplified outline while its SVG loads or if the image is unavailable.
+- **Map legend and notes.** The color key, missing-data marker, metric explanation, and population source fit side by side below the map. The footer reserves room for the longest metric description so switching modes keeps the map the same size without a footer scrollbar.
+- **Patient residence sidebar.** The panel stays visible and shows a **No states selected** prompt until a state is selected. Each center row shows its code followed by its name. Long names remain on one line with an ellipsis, and hovering reveals the full code and name.
+- **Compare states.** The bottom panel has more room for each card’s title, map, and summary. Cards scroll horizontally, and shorter windows use smaller detail maps and tighter spacing so the full card fits vertically.
+- **README notes.** The TODO list now calls for removing fused organ categories and describes center ordering without the earlier bar chart proposal.
 
 ### Model A prototype
 
@@ -42,10 +50,10 @@ Model B’s fourth map mode, **Donor state of residence**, shows cumulative dono
 
 | Data or prototype | How it is used |
 | --- | --- |
-| Candidate-residence waitlist counts by organ | Drives the production map colors and state tooltips. |
-| Waitlist totals by transplant center and breakdowns by candidate residence | Drives Model A’s state rates, comparison cards, and residence panel. |
-| Transplant center coordinates | Places center markers in both maps. The CSV also records coordinate methods and sources. |
-| July 2025 population estimates | Provides the denominator for Model A’s state rates. |
+| Candidate-residence waitlist counts by organ | Supported the earlier candidate-residence version of the production map. |
+| Waitlist totals by transplant center and breakdowns by candidate residence | Drive the production map’s rates, comparison cards, and sidebar, and support Model A and Model B. |
+| Transplant center coordinates | Place center markers on the detail maps. The CSV also records coordinate methods and sources. |
+| July 2025 population estimates | Provide the denominator for production and prototype state rates. |
 | Donor mechanism of death by donor state of residence | The All Mechanisms column provides cumulative counts for Model B’s donor-residence map. |
 | Waiting times, waitlist removals, and donor mechanism of death by donation service area | CSV exports are collected in [data_collection/](data_collection/) and available for future views. |
 | [MapLab](sandbox/MapLab/openMe.html) | Earlier D3 county drought map kept in the sandbox as a reference. |
@@ -55,8 +63,7 @@ The December 3 commits added the production map, refined its controls and layout
 ## Open work
 
 - See the **TODO Change Notes** list in the [README](README).
-- Fill the production statistics panel and decide which Model A features belong in the final experience.
-- Keep the two geographic definitions clear in labels and tooltips. Production reports counts by candidate home state. Model A reports rates by transplant center state using that state’s population.
+- Keep the center-state and home-state geographies clear in map labels and tooltips.
 - Decide whether the waiting-time, removal, or donor exports will support any additional views in the final project.
 
 ## Run locally

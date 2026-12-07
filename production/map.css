@@ -85,7 +85,7 @@ label:has(input:checked) {
 }
 
 .map-area {
-  --comparison-height: min(14rem, 29dvh);
+  --comparison-height: clamp(12rem, 32dvh, 16rem);
   display: grid;
   grid-template: "map residence" minmax(0, 1fr) "comparison residence" var(--comparison-height) / minmax(0, 1fr) minmax(22rem, 36%);
 }
@@ -100,25 +100,44 @@ label:has(input:checked) {
 .map-panel {
   display: grid;
   grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr);
+  grid-template-columns: minmax(6rem, 8.5rem) minmax(0, 1fr);
   align-items: start;
   overflow: clip;
 }
 
 .organ-filter {
   margin: 1rem 0 0.75rem;
-  padding: 0 clamp(0.65rem, 1.6vw, 1.5rem);
+  padding: 0 0.65rem;
   max-height: 100%;
   overflow-y: auto;
 }
 
 .organ-filter legend { margin-bottom: 0.3rem; }
+.organ-options { display: grid; gap: 0.25rem; }
 .organ-options label {
-  min-height: 1.75rem;
-  padding: 0.25rem 0.45rem;
-  border-radius: 0.3rem;
-  line-height: 1.25;
+  position: relative;
+  min-height: 2.5rem;
+  gap: 0.4rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 1.0625rem;
+  line-height: 1.1;
 }
+
+.organ-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.organ-options :is(img, svg) { flex: none; width: 1.65rem; height: 1.65rem; }
+.organ-options svg path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.organ-options label:hover { border-color: #8da5a3; }
+.organ-options label:has(input:checked) { border-color: var(--accent); font-weight: 650; }
+.organ-options label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -3px; }
 
 .map-viewport {
   align-self: stretch;
@@ -211,17 +230,15 @@ noscript p {
 }
 
 .map-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: min(16rem, 37%) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.65rem, 2vw, 1.5rem);
   border-top: 1px solid var(--border);
   font-size: 0.9375rem;
-  max-height: 18dvh;
-  overflow-y: auto;
+  line-height: 1.3;
 }
 
-.legend { width: min(17rem, 100%); }
 #legend-title { font-weight: 700; }
 .legend-scale {
   height: 0.55rem;
@@ -241,10 +258,12 @@ noscript p {
   display: inline-flex;
   gap: 0.4rem;
   align-items: center;
+  margin-top: 0.25rem;
 }
 
 .legend-missing::before {
   content: "";
+  flex: none;
   width: 0.75rem;
   height: 0.75rem;
   border: 1px solid #90a9a8;
@@ -254,6 +273,12 @@ noscript p {
 .map-notes { color: var(--muted); }
 .map-notes p { margin: 0; }
 .map-notes a { color: var(--accent); }
+
+#map-description { display: grid; }
+
+/* Keep room for the longest description at the current width. */
+#map-description p { grid-area: 1 / 1; visibility: hidden; }
+#map-description .is-active { visibility: visible; }
 
 .residence-panel {
   grid-area: residence;
@@ -270,6 +295,9 @@ noscript p {
 }
 
 .residence-panel h2 { margin: 0; font-size: 1.375rem; }
+.residence-placeholder { margin-top: 0.75rem; }
+.residence-placeholder h3 { margin: 0; font-size: 1.125rem; }
+.residence-placeholder p { margin: 0.2rem 0 0; color: var(--muted); font-size: 1rem; }
 .residence-organ,
 .residence-note { margin: 0.2rem 0 0; color: var(--muted); font-size: 1rem; }
 
@@ -277,6 +305,7 @@ noscript p {
   width: 100%;
   margin-top: 0.65rem;
   border-collapse: collapse;
+  table-layout: fixed;
   font-variant-numeric: tabular-nums;
 }
 
@@ -292,6 +321,13 @@ noscript p {
 .residence-centers td:last-child,
 .residence-centers thead th:last-child { padding-right: 0; }
 .residence-centers thead th { color: var(--muted); font-size: 1rem; }
+.residence-centers thead th:first-child { width: 52%; }
+.center-residence-name {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .center-residence-count { display: block; font-weight: 650; }
 .center-residence-share,
 .residence-empty { color: var(--muted); font-size: 1rem; }
@@ -339,8 +375,6 @@ noscript p {
   grid-area: comparison;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  overflow: auto;
-  overscroll-behavior: contain;
   padding: 0.65rem clamp(1rem, 3vw, 2.25rem) 0.85rem;
   border-top: 1px solid var(--border);
 }
@@ -358,8 +392,9 @@ noscript p {
 .comparison-cards {
   display: flex;
   gap: 0.65rem;
-  overflow: auto;
-  overscroll-behavior: contain;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
 }
 
 .comparison-cards[hidden] { display: none; }
@@ -379,6 +414,7 @@ noscript p {
 .state-card.is-preview { border-style: dashed; }
 
 .state-card-header {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -389,8 +425,12 @@ noscript p {
 
 .state-card h3 { margin: 0; font-size: 1rem; line-height: 1.2; }
 .state-card .preview-label {
-  margin-left: auto;
-  padding-block: 0.35rem;
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0.35rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  background: #fff;
   color: var(--muted);
   font-size: 0.9375rem;
 }
@@ -451,10 +491,16 @@ noscript p {
 
 @media (max-width: 760px) {
   .map-area {
-    --comparison-height: 23dvh;
+    --comparison-height: clamp(10rem, 32dvh, 15rem);
     grid-template: "map" minmax(0, 1fr) "comparison" var(--comparison-height) "residence" 20% / minmax(0, 1fr);
   }
-  .comparison { display: block; }
+  .comparison-header p {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
   .residence-panel { border-left: 0; border-top: 1px solid var(--border); }
   .residence-states {
     display: grid;
@@ -467,17 +513,30 @@ noscript p {
   .map-header, .map-footer, .comparison { padding: 0.45rem 0.75rem; }
   .metric-options { display: flex; overflow-x: auto; overscroll-behavior-x: contain; }
   .metric-filter label { flex: none; padding: 0.25rem 0.45rem; }
-  .map-footer { max-height: 12dvh; }
   .map-panel { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
   .organ-filter { margin: 0.35rem 0 0; }
-  .organ-options { display: flex; flex-wrap: wrap; gap: 0.1rem 0.35rem; }
+  .organ-options { display: flex; flex-wrap: wrap; gap: 0.3rem; }
   .map-viewport { padding: 0.5rem; }
 }
 
 @media (max-width: 540px), (max-width: 760px) and (max-height: 620px) {
   .map-area {
-    --comparison-height: 26dvh;
     grid-template: "map map" minmax(0, 1fr) "comparison residence" var(--comparison-height) / minmax(0, 1fr) minmax(0, 1fr);
   }
   .residence-panel { border-left: 1px solid var(--border); }
+}
+
+@media (max-height: 620px) {
+  .map-header, .map-footer { padding-block: 0.35rem; }
+  .comparison { padding-block: 0.4rem; }
+  .comparison-cards:not(:empty) { margin-top: 0.3rem; }
+  .state-card-header { padding-block: 0.1rem; }
+  .detail-map { height: clamp(2.4rem, 8dvh, 4.5rem); }
+  .state-card-summary { padding-block: 0.15rem; }
+  h1 { font-size: clamp(1.35rem, 2.3vw, 1.75rem); }
+  .metric-filter label { padding: 0.25rem 0.45rem; }
+  .organ-filter { margin-block: 0.35rem 0; }
+  .organ-options { gap: 0.1rem 0.3rem; }
+  .organ-options label { min-height: 1.55rem; }
+  .organ-options :is(img, svg) { width: 1.3rem; height: 1.3rem; }
 }
