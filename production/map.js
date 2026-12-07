@@ -1,244 +1,597 @@
 const svg = document.querySelector("#state-map");
 const tooltip = document.querySelector("#state-tooltip");
-const zoomIn = document.querySelector("#zoom-in");
-const zoomOut = document.querySelector("#zoom-out");
-const resetView = document.querySelector("#reset-view");
+const metricFilter = document.querySelector("#metric-filter");
+const organFilter = document.querySelector("#organ-filter");
+const statusMessage = document.querySelector("#map-status");
+const displayedOrgans = ["Kidney", "Liver", "Heart", "Lung"];
+const residenceCategories = [
+  { key: "inState", label: "In state" },
+  { key: "outOfState", label: "Out of state" }
+];
+const calloutPositions = new Map([
+  ["Vermont", [867, 102]],
+  ["New Hampshire", [902, 86]],
+  ["Massachusetts", [975, 164]],
+  ["Rhode Island", [975, 195]],
+  ["Connecticut", [954, 219]],
+  ["New Jersey", [930, 246]],
+  ["Delaware", [928, 275]],
+  ["Maryland", [920, 306]],
+  ["District of Columbia", [913, 340]]
+]);
+
+const metrics = {
+  total: {
+    label: "Total waitlist",
+    description: "Counts everyone listed at centers in each state, regardless of residence.",
+    palette: ["#f7f1ff", "#d9c1fa", "#a477e3", "#6e36ad", "#350866"]
+  },
+  outOfState: {
+    label: "Out-of-state waitlist",
+    description: "Counts people listed at centers in each state whose known residence is elsewhere.",
+    palette: ["#fff1f7", "#f8b0d5", "#e65ba7", "#b91b77", "#70033c"]
+  },
+  residentOutOfState: {
+    label: "Residents listed out of state",
+    description: "Colors each home state by its residents’ waitlist records at centers in other states. A person listed at multiple centers may be counted more than once.",
+    populationLabel: "home-state residents",
+    countLabel: " waitlist records",
+    legendLabel: "Listings",
+    palette: ["#edf9f6", "#afe3d7", "#52b9a6", "#177c74", "#06403d"]
+  }
+};
+const formatCount = new Intl.NumberFormat("en-US");
+const formatRate = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+const formatShare = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 });
 
 loadMap();
 
 async function loadMap() {
-  const errorMessage = document.querySelector("#map-error");
   if (window.location.protocol === "file:") {
-    errorMessage.textContent = "Serve the project folder over HTTP to load the waitlist CSV.";
-    errorMessage.hidden = false;
+    statusMessage.textContent = "Open the production map through the repository’s local HTTP server to load its data.";
     return;
   }
 
+  const dataRoot = "../data_collection/";
   try {
-    const [csv, centers] = await Promise.all([
-      d3.text("../data_collection/Waitlist___Organ_by_Candidate_State_of_Residence.csv", { cache: "no-store" }),
-      d3.csv("../data_collection/transplant_center_coordinates.csv", { cache: "no-store" }, parseCenter)
-        .catch(error => {
-          document.querySelector("#center-error").hidden = false;
-          console.error(error);
-          return [];
-        })
+    const [population, locations, totals, residence] = await Promise.all([
+      d3.csv("assets/population-2025.csv", row => ({ ...row, population: Number(row.population) })),
+      d3.csv(dataRoot + "transplant_center_coordinates.csv"),
+      d3.text(dataRoot + "Waitlist___Organ_by_Transplant_Center.csv"),
+      d3.text(dataRoot + "Waitlist___Organ_by_Transplant_Center,_Candidate_State_of_Residence (1).csv")
     ]);
-    drawMap(parseWaitlist(csv), centers);
+    drawMap(population, summarizeWaitlists(population, locations, totals, residence));
+    statusMessage.hidden = true;
   } catch (error) {
-    errorMessage.hidden = false;
+    statusMessage.textContent = "The map could not load. Check that the local waitlist, center, and population files are available.";
     console.error(error);
   }
 }
 
-function parseWaitlist(csv) {
-  // The CSV's state column is unlabeled, so read the rows by column position.
+function readOrganTable(csv) {
+  // The exports leave the program and residence headers blank.
   const [header = [], ...rows] = d3.csvParseRows(csv);
-  const firstCountColumn = header.indexOf("All Organs");
-  if (firstCountColumn === -1) throw new Error("The waitlist CSV is missing the All Organs column.");
-
-  const organs = header.slice(firstCountColumn);
-  const countsByState = new Map(rows.map(row => [
-    row[0].trim(),
-    new Map(organs.map((organ, index) => {
-      const value = row[firstCountColumn + index]?.replaceAll(",", "").trim();
-      const count = Number(value);
-      return [organ, value && Number.isSafeInteger(count) && count >= 0 ? count : undefined];
-    }))
-  ]));
-  return { organs, countsByState };
+  const start = header.indexOf("All Organs");
+  if (start < 0) throw new Error("The waitlist table has no All Organs column.");
+  return { rows, columns: new Map(header.slice(start).map((organ, i) => [organ, start + i])) };
 }
 
-function parseCenter(row) {
-  const latitude = Number(row.latitude);
-  const longitude = Number(row.longitude);
-  if (!row.center_code || !row.latitude?.trim() || !row.longitude?.trim()
-      || !Number.isFinite(latitude) || !Number.isFinite(longitude)
-      || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
-    throw new Error("The transplant center CSV contains an invalid location.");
+function readCount(cell) {
+  const digits = cell?.replaceAll(",", "").trim();
+  if (!digits || !/^\d+$/.test(digits)) return undefined;
+  const count = Number(digits);
+  return Number.isSafeInteger(count) ? count : undefined;
+}
+
+function summarizeWaitlists(population, locations, totalsCsv, residenceCsv) {
+  const totals = readOrganTable(totalsCsv);
+  const residence = readOrganTable(residenceCsv);
+  const regionNames = new Map(population.map(region => [region.code, region.name]));
+  const knownResidences = new Set(regionNames.values());
+  const centersByCode = new Map(locations.map(row => {
+    const code = row.center_code.trim();
+    const longitude = Number(row.longitude);
+    const latitude = Number(row.latitude);
+    const coordinates = row.longitude.trim() && row.latitude.trim()
+      && Math.abs(longitude) <= 180 && Math.abs(latitude) <= 90
+      ? [longitude, latitude] : undefined;
+    return [code, {
+      code, coordinates,
+      name: row.center_name.trim() || code,
+      state: regionNames.get(row.state.trim())
+    }];
+  }));
+  const totalsByCenter = new Map();
+  const centerCode = label => label.trim().split(/\s+/, 1)[0];
+
+  for (const row of totals.rows) {
+    const label = row[0]?.trim();
+    if (!label || label === "All Centers") continue;
+    const code = centerCode(label);
+    if (!centersByCode.get(code)?.state) throw new Error("Missing center location for " + code);
+    if (totalsByCenter.has(code)) throw new Error("Duplicate waitlist total for " + code);
+    totalsByCenter.set(code, row);
   }
 
-  return {
-    code: row.center_code,
-    name: row.center_name,
-    address: [row.city, row.state].filter(Boolean).join(", "),
-    state: row.state,
-    coordinates: [longitude, latitude],
-    historical: row.coordinate_method?.startsWith("Historical")
-  };
+  const residenceByCenter = new Map();
+  let activeCenter;
+  for (const row of residence.rows) {
+    const label = row[0]?.trim();
+    if (label) activeCenter = label === "All Centers" ? undefined : centerCode(label);
+    if (!activeCenter) continue;
+
+    // The CSV lists each center's code on its first row, followed by residence rows.
+    if (!totalsByCenter.has(activeCenter)) throw new Error("Missing waitlist total for " + activeCenter);
+    if (!residenceByCenter.has(activeCenter)) {
+      residenceByCenter.set(activeCenter, { inState: [], outOfState: [], unassigned: [] });
+    }
+    const group = residenceByCenter.get(activeCenter);
+    const name = row[1]?.trim();
+    if (name === "All Patient States") {
+      group.subtotal = row;
+    } else if (name === centersByCode.get(activeCenter).state) {
+      group.inState.push(row);
+    } else if (knownResidences.has(name)) {
+      group.outOfState.push(row);
+    } else if (name) {
+      group.unassigned.push(row);
+    }
+  }
+
+  const centersByState = d3.group(centersByCode.values(), center => center.state);
+  for (const center of centersByCode.values()) {
+    const row = totalsByCenter.get(center.code);
+    center.waitlist = new Map(displayedOrgans.map(organ => [organ, readCount(row?.[totals.columns.get(organ)])]));
+    const group = residenceByCenter.get(center.code);
+    center.residence = new Map(displayedOrgans.map(organ => [
+      organ, readResidenceBreakdown(group, residence.columns.get(organ), center.waitlist.get(organ))
+    ]));
+  }
+
+  // Each cross-state row belongs to the center state in the destination view
+  // and to the candidate's residence in the origin view.
+  const outOfStateRows = Array.from(residenceByCenter.values()).flatMap(group => group.outOfState);
+  const originCountsByOrgan = new Map();
+  for (const organ of displayedOrgans) {
+    // An incomplete center breakdown can omit listings from any origin.
+    if (Array.from(centersByCode.values()).some(center => !center.residence.get(organ))) continue;
+    const column = residence.columns.get(organ);
+    originCountsByOrgan.set(organ, d3.rollup(
+      outOfStateRows, rows => d3.sum(rows, row => readCount(row[column])), row => row[1].trim()
+    ));
+  }
+
+  const countsByState = new Map();
+  for (const name of knownResidences) {
+    const centers = centersByState.get(name) ?? [];
+    const countsByOrgan = new Map();
+    for (const organ of displayedOrgans) {
+      const centerTotals = centers.map(center => center.waitlist.get(organ));
+      const breakdowns = centers.map(center => center.residence.get(organ));
+      const breakdown = Object.fromEntries(residenceCategories.map(({ key }) => [
+        key, sumCounts(breakdowns.map(counts => counts?.[key]))
+      ]));
+      const originCounts = originCountsByOrgan.get(organ);
+      countsByOrgan.set(organ, {
+        total: sumCounts(centerTotals),
+        residentOutOfState: originCounts ? (originCounts.get(name) ?? 0) : undefined,
+        ...breakdown
+      });
+    }
+    countsByState.set(name, countsByOrgan);
+  }
+  return { countsByState, centersByState };
 }
 
-function drawMap({ organs, countsByState }, centers) {
-  const width = 1000;
-  const height = 650;
-  const maxZoom = 16;
+function sumCounts(counts) {
+  return counts.includes(undefined) ? undefined : d3.sum(counts);
+}
+
+function readResidenceBreakdown(group, column, total) {
+  const subtotal = readCount(group?.subtotal?.[column]);
+  if (subtotal === undefined || subtotal !== total) return undefined;
+  const breakdown = Object.fromEntries(residenceCategories.map(({ key }) => [
+    key, sumCounts(group[key].map(row => readCount(row[column])))
+  ]));
+  const unassigned = sumCounts(group.unassigned.map(row => readCount(row[column])));
+  if (sumCounts([breakdown.inState, breakdown.outOfState, unassigned]) !== subtotal) return undefined;
+  return breakdown;
+}
+
+function drawMap(population, { countsByState, centersByState }) {
   const map = d3.select(svg);
   const geography = map.append("g");
   const states = topojson.feature(waitlistTopology, waitlistTopology.objects.states);
-  const projection = d3.geoAlbersUsa().fitExtent([[30, 40], [width - 30, height - 24]], states);
-  const path = d3.geoPath(projection);
-  const insetProjection = d3.geoMercator()
-    .fitExtent([[865, 552], [964, 607]], puertoRicoBoundary);
-  const insetPath = d3.geoPath(insetProjection);
-  const regions = [...states.features, puertoRicoBoundary];
-  geography.append("rect")
-    .attr("class", "map-inset")
-    .attr("x", 853).attr("y", 544)
-    .attr("width", 123).attr("height", 82)
-    .attr("rx", 5);
-  geography.append("text")
-    .attr("class", "map-inset-label")
-    .attr("x", 914.5).attr("y", 615)
-    .attr("text-anchor", "middle")
-    .text("Puerto Rico");
-  const organFilter = document.querySelector("#organ-filter");
-  organFilter.replaceChildren(...organs.map(organ => new Option(organ, organ)));
-  const countFor = state => countsByState.get(state.properties.name)?.get(organFilter.value);
-  const formatCount = new Intl.NumberFormat("en-US");
-  // Spread out the colors at the lower end so smaller waitlists remain distinguishable.
-  const color = d3.scaleSequentialSqrt(d3.interpolateBlues);
-  const legendColors = d3.quantize(color.interpolator(), 11).join(", ");
-  const legendScale = document.querySelector(".legend-scale");
-  const legendMax = document.querySelector("#legend-max");
-  const legendMissing = document.querySelector("#legend-missing");
+  const path = d3.geoPath(d3.geoAlbersUsa().fitExtent([[12, 16], [986, 606]], states));
+  const insetPath = d3.geoPath(d3.geoMercator().fitExtent([[887, 552], [980, 587]], puertoRicoBoundary));
+  const regions = [...states.features, puertoRicoBoundary].map(feature => {
+    const name = feature.properties.name;
+    const featurePath = feature === puertoRicoBoundary ? insetPath : path;
+    const anchor = featurePath.centroid(feature);
+    return {
+      name, feature, anchor,
+      marker: calloutPositions.get(name) ?? anchor,
+      path: featurePath(feature),
+      centers: centersByState.get(name) ?? []
+    };
+  });
+  const populationByName = new Map(population.map(region => [region.name, region.population]));
 
-  let interacting = false;
-  const statePaths = geography.selectAll("path")
+  geography.append("rect").attr("class", "map-inset")
+    .attr("x", 875).attr("y", 540).attr("width", 117).attr("height", 76).attr("rx", 5);
+  geography.append("text").attr("class", "map-inset-label")
+    .attr("x", 933.5).attr("y", 603).attr("text-anchor", "middle").text("Puerto Rico");
+
+  document.querySelector("#organ-options").replaceChildren(...displayedOrgans.map((organ, index) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "organ";
+    input.value = organ;
+    input.checked = index === 0;
+    label.append(input, document.createTextNode(organ));
+    return label;
+  }));
+
+  const legendScale = document.querySelector(".legend-scale");
+  const legendTitle = document.querySelector("#legend-title");
+  const legendMiddle = document.querySelector("#legend-middle");
+  const legendMax = document.querySelector("#legend-max");
+  const mapDescription = document.querySelector("#map-description");
+  const cardList = d3.select("#comparison-cards");
+  const savedStates = new Set();
+  const maxCenterWaitlistByOrgan = new Map(displayedOrgans.map(organ => [
+    organ, d3.max(regions.flatMap(region => region.centers), center => center.waitlist.get(organ)) ?? 0
+  ]));
+  let previewState;
+  let values;
+
+  const statePaths = geography.selectAll("path.state")
     .data(regions)
     .join("path")
     .attr("class", "state")
-    .attr("d", region => region === puertoRicoBoundary ? insetPath(region) : path(region))
-    .on("pointerenter", (event, state) => {
-      if (interacting || event.pointerType === "touch") return;
-      const count = countFor(state);
-      const label = count === 1 ? "candidate" : "candidates";
-      const description = count === undefined ? "No data" : `${formatCount.format(count)} waitlisted ${label}`;
-      tooltip.textContent = `${state.properties.name} · ${organFilter.value}\n${description}`;
-      tooltip.hidden = false;
-      positionTooltip(event);
-    })
-    .on("pointermove", positionTooltip)
-    .on("pointerleave pointercancel", () => { tooltip.hidden = true; });
+    .attr("d", region => region.path);
 
-  const plottedCenters = centers.map(center => ({
-    ...center,
-    point: (center.state === "PR" ? insetProjection : projection)(center.coordinates)
-  })).filter(center => center.point?.every(Number.isFinite));
-  if (plottedCenters.length !== centers.length) {
-    const centerError = document.querySelector("#center-error");
-    centerError.textContent = "Some transplant center locations are outside the map.";
-    centerError.hidden = false;
+  geography.append("g").attr("aria-hidden", "true").selectAll("line")
+    .data(regions.filter(region => region.anchor !== region.marker))
+    .join("line")
+    .attr("class", "center-leader")
+    .attr("x1", region => region.anchor[0])
+    .attr("y1", region => region.anchor[1])
+    .attr("x2", region => region.marker[0])
+    .attr("y2", region => region.marker[1]);
+
+  const centerMarkers = geography.append("g").selectAll("g")
+    .data(regions)
+    .join("g")
+    .attr("class", "center-count")
+    .attr("transform", region => "translate(" + region.marker.join(",") + ")");
+  centerMarkers.append("circle").attr("r", 14).attr("fill", "transparent");
+  centerMarkers.append("circle").attr("r", 10.5).attr("class", "center-count-disc");
+  centerMarkers.append("text").attr("text-anchor", "middle").attr("dy", "0.35em")
+    .text(region => region.centers.length);
+
+  connectStateControls(statePaths);
+  connectStateControls(centerMarkers);
+
+  function connectStateControls(controls) {
+    controls.attr("role", "button").attr("tabindex", 0)
+      .on("pointerenter", (event, region) => {
+        if (event.pointerType === "touch") return;
+        setPreview(region);
+        showTooltip(values.get(region).description, event.clientX, event.clientY);
+      })
+      .on("pointermove", moveTooltip)
+      .on("pointerleave pointercancel blur", clearPreview)
+      .on("focus", (event, region) => {
+        setPreview(region);
+        focusTooltip(event, values.get(region).description);
+      })
+      .on("click", (_, region) => toggleState(region))
+      .on("keydown", (event, region) => {
+        if (event.key === "Escape") clearPreview();
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          if (!event.repeat) toggleState(region);
+        }
+      });
   }
 
-  const centersAtPoint = d3.group(plottedCenters, center => center.point.join(","));
-  const centerDots = geography.append("g")
-    .attr("role", "group")
-    .attr("aria-label", "Transplant centers")
-    .selectAll("circle")
-    .data(plottedCenters, center => center.code)
-    .join("circle")
-    .attr("class", "center-dot")
-    .attr("data-center-code", center => center.code)
-    .attr("role", "img")
-    .attr("aria-label", center => center.name)
-    .attr("cx", center => center.point[0])
-    .attr("cy", center => center.point[1])
-    .on("pointerenter", (event, center) => {
-      if (interacting || event.pointerType === "touch") return;
-      tooltip.textContent = centersAtPoint.get(center.point.join(",")).map(site => {
-        const location = site.historical ? `${site.address} · Historical site` : site.address;
-        return `${site.name}\n${location}`;
-      }).join("\n\n");
-      tooltip.hidden = false;
-      positionTooltip(event);
-    })
-    .on("pointermove", positionTooltip)
-    .on("pointerleave pointercancel", () => { tooltip.hidden = true; });
-  document.querySelector("#center-legend").hidden = plottedCenters.length === 0;
-
-  function updateWaitlist() {
-    const maxCount = d3.max(regions, countFor) ?? 0;
-    color.domain([0, maxCount || 1]);
-    statePaths.attr("fill", state => {
-      const count = countFor(state);
-      return count === undefined ? "var(--no-data-fill)" : color(count);
-    });
-    legendScale.style.background = maxCount ? `linear-gradient(90deg, ${legendColors})` : color(0);
-    legendMax.textContent = formatCount.format(maxCount);
-    legendMissing.hidden = regions.every(state => countFor(state) !== undefined);
-    tooltip.hidden = true;
+  function setPreview(region) {
+    if (previewState === region) return;
+    previewState = region;
+    updateComparisons(region);
   }
 
-  updateWaitlist();
-  organFilter.addEventListener("change", updateWaitlist);
-  organFilter.disabled = false;
-
-  let screenScale = 1;
-  const zoom = d3.zoom()
-    .scaleExtent([1, maxZoom])
-    .on("start", () => {
-      interacting = true;
-      tooltip.hidden = true;
-    })
-    .on("zoom", ({ transform }) => {
-      geography.attr("transform", transform);
-      centerDots.attr("r", 3 / (screenScale * transform.k));
-      zoomIn.disabled = transform.k >= maxZoom;
-      zoomOut.disabled = transform.k <= 1;
-      resetView.disabled = transform.k === 1 && transform.x === 0 && transform.y === 0;
-    })
-    .on("end", () => { interacting = false; });
-
-  function resizeMap() {
-    const { width: screenWidth, height: screenHeight } = svg.getBoundingClientRect();
-    if (!screenWidth || !screenHeight) return;
-
-    // Keep the map centered while letting the viewBox fill the entire panning surface.
-    screenScale = Math.min(screenWidth / width, screenHeight / height);
-    const viewWidth = screenWidth / screenScale;
-    const viewHeight = screenHeight / screenScale;
-    const x = (width - viewWidth) / 2;
-    const y = (height - viewHeight) / 2;
-    const extent = [[x, y], [x + viewWidth, y + viewHeight]];
-    map.attr("viewBox", [x, y, viewWidth, viewHeight].join(" "));
-    zoom.extent(extent).translateExtent(extent);
-    map.call(zoom.translateBy, 0, 0);
+  function clearPreview() {
+    setPreview(undefined);
+    hideTooltip();
   }
 
-  map.call(zoom);
-  resizeMap();
-  new ResizeObserver(resizeMap).observe(svg);
-
-  zoomIn.addEventListener("click", () => map.call(zoom.scaleBy, 1.5));
-  zoomOut.addEventListener("click", () => map.call(zoom.scaleBy, 1 / 1.5));
-  resetView.addEventListener("click", () => map.call(zoom.transform, d3.zoomIdentity));
-
-  const panOffsets = {
-    ArrowLeft: [80, 0], ArrowRight: [-80, 0],
-    ArrowUp: [0, 80], ArrowDown: [0, -80]
-  };
-  svg.addEventListener("keydown", event => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key in panOffsets) {
-      const [x, y] = panOffsets[event.key];
-      const scale = d3.zoomTransform(svg).k;
-      map.call(zoom.translateBy, x / scale, y / scale);
-    } else if (event.key === "+" || event.key === "=") {
-      map.call(zoom.scaleBy, 1.5);
-    } else if (event.key === "-") {
-      map.call(zoom.scaleBy, 1 / 1.5);
-    } else {
+  function toggleState(region) {
+    if (savedStates.has(region)) {
+      removeState(region);
       return;
     }
-    event.preventDefault();
+    savedStates.add(region);
+    updateResidenceSidebar();
+    updateComparisons(region);
+  }
+
+  function removeState(region, button) {
+    const restoreFocus = document.activeElement === button;
+    savedStates.delete(region);
+    if (previewState === region) previewState = undefined;
+    hideTooltip();
+    updateComparisons();
+    updateResidenceSidebar();
+    if (restoreFocus) {
+      const nextButton = cardList.node().querySelector(".close-state:not([hidden])");
+      (nextButton ?? document.querySelector("#comparison-title")).focus();
+    }
+  }
+
+  function updateComparisons(revealState) {
+    for (const controls of [statePaths, centerMarkers]) {
+      controls.classed("is-saved", region => savedStates.has(region))
+        .classed("is-preview", region => region === previewState)
+        .attr("aria-pressed", region => savedStates.has(region));
+    }
+
+    const visible = [...savedStates];
+    if (previewState && !savedStates.has(previewState)) visible.push(previewState);
+    cardList.property("hidden", visible.length === 0);
+    const organ = organFilter.querySelector("input:checked").value;
+    const maxCount = maxCenterWaitlistByOrgan.get(organ);
+    const cards = cardList.selectAll(".state-card")
+      .data(visible, region => region.name)
+      .join(enter => {
+        const article = enter.append("article").attr("class", "state-card")
+          .attr("aria-label", region => region.name + " transplant centers");
+        const header = article.append("header").attr("class", "state-card-header");
+        header.append("h3").text(region => region.name);
+        header.append("span").attr("class", "preview-label").text("Preview");
+        header.append("button").attr("type", "button").attr("class", "close-state")
+          .attr("aria-label", region => "Remove " + region.name + " from comparison")
+          .text("×").on("click", (event, region) => removeState(region, event.currentTarget));
+        article.each(function (region) { drawDetailMap(d3.select(this), region); });
+        article.append("p").attr("class", "state-card-summary");
+        return article;
+      })
+      .classed("is-preview", region => !savedStates.has(region));
+
+    cards.select(".preview-label").property("hidden", region => savedStates.has(region));
+    cards.select(".close-state").property("hidden", region => !savedStates.has(region));
+    cards.select(".state-card-summary").text(region => centerCountLabel(region.centers.length) + " · " + organ);
+    cards.each(function (region) {
+      updateCenterDots(d3.select(this), organ, maxCount, savedStates.has(region));
+    });
+    cards.filter(region => region === revealState).node()?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  function updateResidenceSidebar() {
+    const organ = organFilter.querySelector("input:checked").value;
+    renderResidenceSidebar(savedStates, countsByState, organ);
+  }
+
+  function updateMap() {
+    const metric = metricFilter.querySelector("input:checked").value;
+    const { label, description, palette, populationLabel, countLabel, legendLabel = "Candidates" } = metrics[metric];
+    const rateUnit = " per 100,000 " + (populationLabel ?? "residents");
+    const organ = organFilter.querySelector("input:checked").value;
+    values = new Map(regions.map(region => {
+      const name = region.name;
+      const count = countsByState.get(name)?.get(organ)?.[metric];
+      const population = populationByName.get(name);
+      const rate = count !== undefined && population > 0 ? count * 100000 / population : undefined;
+      const summary = rate === undefined
+        ? "Data unavailable"
+        : formatCount.format(count) + (countLabel ?? " waitlisted") + " · " + formatRate.format(rate) + rateUnit;
+      const heading = name + " · " + organ;
+      const lines = [heading, label, summary, centerCountLabel(region.centers.length)];
+      return [region, { rate, description: lines.join("\n") }];
+    }));
+
+    const rates = Array.from(values.values(), value => value.rate).filter(rate => rate > 0);
+    const maxRate = d3.max(rates) ?? 0;
+    const hasRange = maxRate > 0;
+    // Use most of the palette for typical rates and compress only the upper tail.
+    const cutoff = d3.quantile(rates, 0.9);
+    const hasTail = cutoff < maxRate;
+    const linearEnd = hasTail ? 0.8 : 1;
+    const linear = d3.scaleLinear()
+      .domain([0, hasTail ? cutoff : maxRate || 1])
+      .range([0, linearEnd])
+      .clamp(true);
+    const tail = hasTail && d3.scaleLog()
+      .domain([cutoff, maxRate])
+      .range([linearEnd, 1])
+      .clamp(true);
+    const color = d3.piecewise(d3.interpolateRgb, palette);
+    statePaths.attr("fill", region => {
+      const rate = values.get(region).rate;
+      if (rate === undefined) return "url(#unavailable)";
+      return color(tail && rate > cutoff ? tail(rate) : linear(rate));
+    });
+    for (const controls of [statePaths, centerMarkers]) {
+      controls.attr("aria-label", region => values.get(region).description.replaceAll("\n", ". "));
+    }
+
+    legendScale.style.background = hasRange
+      ? "linear-gradient(90deg, " + palette.join(", ") + ")"
+      : color(0);
+    legendTitle.textContent = legendLabel + rateUnit;
+    legendMiddle.textContent = hasRange ? formatRate.format(linear.invert(0.5)) : "";
+    legendMax.textContent = hasRange ? formatRate.format(maxRate) : "";
+    mapDescription.textContent = description;
+    hideTooltip();
+    updateComparisons();
+  }
+
+  updateMap();
+  metricFilter.addEventListener("change", updateMap);
+  organFilter.addEventListener("change", () => {
+    updateMap();
+    updateResidenceSidebar();
+  });
+  metricFilter.disabled = false;
+  organFilter.disabled = false;
+}
+
+function renderResidenceSidebar(savedStates, countsByState, organ) {
+  const sidebar = d3.select("#residence-panel").property("hidden", savedStates.size === 0);
+  sidebar.select(".residence-organ").text(organ);
+  const summaries = sidebar.select(".residence-states").selectAll(".residence-state")
+    .data(savedStates, state => state.name)
+    .join(enter => {
+      const summary = enter.append("article").attr("class", "residence-state");
+      summary.append("h3").text(state => state.name);
+      summary.append("div").attr("class", "residence-bar").attr("aria-hidden", "true");
+      summary.append("dl").attr("class", "residence-breakdown");
+      const table = summary.append("table").attr("class", "residence-centers")
+        .property("hidden", state => state.centers.length === 0)
+        .attr("aria-label", state => state.name + " center residence");
+      table.append("thead").append("tr").selectAll("th")
+        .data(["Center", ...residenceCategories.map(category => category.label)])
+        .join("th").attr("scope", "col").text(label => label);
+      table.append("tbody");
+      summary.append("p").attr("class", "residence-empty")
+        .property("hidden", state => state.centers.length > 0)
+        .text("No transplant centers");
+      return summary;
+    });
+
+  summaries.each(function (state) {
+    const counts = countsByState.get(state.name).get(organ);
+    const known = sumCounts([counts.inState, counts.outOfState]);
+    const summary = d3.select(this);
+    summary.select(".residence-bar").property("hidden", !known)
+      .style("--in-share", known ? (counts.inState / known * 100) + "%" : null);
+    const rows = summary.select(".residence-breakdown").selectAll(".residence-row")
+      .data(residenceCategories)
+      .join(enter => {
+        const row = enter.append("div").attr("class", category => "residence-row " + category.key);
+        row.append("dt").text(category => category.label);
+        const value = row.append("dd");
+        value.append("strong");
+        value.append("span").attr("class", "residence-share");
+        return row;
+      });
+
+    rows.select("strong").text(({ key }) => counts[key] === undefined ? "Unavailable" : formatCount.format(counts[key]));
+    rows.select(".residence-share")
+      .text(({ key }) => known ? "(" + formatShare.format(counts[key] / known) + ")" : "(—)");
+    updateCenterResidenceRows(summary.select("tbody"), state.centers, organ);
   });
 }
 
-function positionTooltip(event) {
-  if (tooltip.hidden) return;
+function updateCenterResidenceRows(body, centers, organ) {
+  const ranked = centers.map(center => {
+    const counts = center.residence.get(organ);
+    return { center, counts, known: sumCounts([counts?.inState, counts?.outOfState]) };
+  }).sort((a, b) => (b.known ?? -1) - (a.known ?? -1) || d3.ascending(a.center.code, b.center.code));
+  const rows = body.selectAll("tr").data(ranked, ({ center }) => center.code)
+    .join(enter => {
+      const row = enter.append("tr");
+      row.append("th").attr("scope", "row").attr("title", ({ center }) => center.code)
+        .text(({ center }) => center.code.split("-", 1)[0]);
+      return row;
+    });
+
+  rows.each(function ({ counts, known }) {
+    const cells = d3.select(this).selectAll("td").data(residenceCategories)
+      .join(enter => {
+        const cell = enter.append("td");
+        cell.append("strong").attr("class", "center-residence-count");
+        cell.append("span").attr("class", "center-residence-share");
+        return cell;
+      });
+    cells.attr("title", ({ key }) => counts?.[key] === undefined ? "Data unavailable" : null);
+    cells.select(".center-residence-count")
+      .text(({ key }) => counts?.[key] === undefined ? "N/A" : formatCount.format(counts[key]));
+    cells.select(".center-residence-share").property("hidden", !known)
+      .text(({ key }) => known ? formatShare.format(counts[key] / known) : "");
+  });
+}
+
+function hideTooltip() {
+  tooltip.hidden = true;
+}
+
+function showTooltip(description, x, y) {
+  tooltip.textContent = description;
+  tooltip.hidden = false;
+  positionTooltip(x, y);
+}
+
+function moveTooltip(event) {
+  if (!tooltip.hidden) positionTooltip(event.clientX, event.clientY);
+}
+
+function focusTooltip(event, description) {
+  const bounds = event.currentTarget.getBoundingClientRect();
+  showTooltip(description, bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+}
+
+function positionTooltip(x, y) {
   const gap = 12;
-  const left = Math.min(event.clientX + gap, window.innerWidth - tooltip.offsetWidth - gap);
-  const top = Math.min(event.clientY + gap, window.innerHeight - tooltip.offsetHeight - gap);
-  tooltip.style.left = `${Math.max(gap, left)}px`;
-  tooltip.style.top = `${Math.max(gap, top)}px`;
+  const left = Math.min(x + gap, window.innerWidth - tooltip.offsetWidth - gap);
+  const top = Math.min(y + gap, window.innerHeight - tooltip.offsetHeight - gap);
+  tooltip.style.left = Math.max(gap, left) + "px";
+  tooltip.style.top = Math.max(gap, top) + "px";
+}
+
+function centerCountLabel(count) {
+  return formatCount.format(count) + (count === 1 ? " transplant center" : " transplant centers");
+}
+
+function drawDetailMap(card, region) {
+  const width = 280;
+  const height = 140;
+  const centers = region.centers.filter(center => center.coordinates);
+  const [longitude, latitude] = d3.geoCentroid(region.feature);
+  const projection = d3.geoAzimuthalEqualArea().rotate([-longitude, -latitude])
+    .fitExtent([[16, 14], [width - 16, height - 14]], {
+      type: "GeometryCollection",
+      geometries: [
+        region.feature.geometry,
+        { type: "MultiPoint", coordinates: centers.map(center => center.coordinates) }
+      ]
+    });
+  const detail = card.append("svg").attr("class", "detail-map")
+    .attr("viewBox", "0 0 " + width + " " + height)
+    .attr("role", "group").attr("aria-label", region.name + " center locations");
+  detail.append("path").attr("class", "detail-outline").attr("d", d3.geoPath(projection)(region.feature));
+  detail.selectAll(".center-dot")
+    .data(centers.map(center => ({ center, point: projection(center.coordinates) })), dot => dot.center.code)
+    .join("circle").attr("class", "center-dot").attr("role", "img")
+    .attr("cx", dot => dot.point[0]).attr("cy", dot => dot.point[1]);
+}
+
+function updateCenterDots(card, organ, maxCount, isSaved) {
+  const countFor = dot => dot.center.waitlist.get(organ);
+  const describe = dot => {
+    const count = countFor(dot);
+    return dot.center.name + " · " + (count === undefined ? "Waitlist unavailable" : formatCount.format(count) + " waitlisted");
+  };
+  // Give each dot a minimum visible size and scale its additional area by waitlist count.
+  const minRadius = 2.7;
+  const maxRadius = 14;
+  const addedArea = maxRadius ** 2 - minRadius ** 2;
+  card.selectAll(".center-dot")
+    .sort((a, b) => (countFor(b) ?? 0) - (countFor(a) ?? 0))
+    .attr("r", dot => Math.sqrt(minRadius ** 2 + addedArea * (countFor(dot) ?? 0) / (maxCount || 1)))
+    .classed("is-zero", dot => countFor(dot) === 0)
+    .classed("is-unavailable", dot => countFor(dot) === undefined)
+    .attr("tabindex", isSaved ? 0 : -1)
+    .attr("aria-label", describe)
+    .on("pointerenter", (event, dot) => {
+      if (event.pointerType !== "touch") showTooltip(describe(dot), event.clientX, event.clientY);
+    })
+    .on("pointermove", moveTooltip)
+    .on("focus", (event, dot) => focusTooltip(event, describe(dot)))
+    .on("pointerleave pointercancel blur", hideTooltip)
+    .on("keydown", event => {
+      if (event.key === "Escape") hideTooltip();
+    });
 }

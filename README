@@ -1,5 +1,7 @@
 TODO Change Notes:
-1. Clamp the color scale to make colors more constrasting
+1. Clamp the color scale to make colors more constrasting by making 
+it mostly linear except for the top few which should behave more
+logmorpthically
 2. Make it so that if a user clicks on a selected state,
 it unselects it.
 3. Increase the number of comparable states (maybe give

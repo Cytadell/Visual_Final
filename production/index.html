@@ -13,47 +13,71 @@
 </head>
 <body>
   <main class="layout">
-    <section class="map-panel" aria-labelledby="map-title">
-      <header class="map-header">
-        <div>
-          <h1 id="map-title">Transplant Waitlist by State</h1>
-          <p>By candidate state of residence</p>
+    <header class="map-header">
+      <h1 id="map-title">Transplant Waitlist by State</h1>
+      <fieldset id="metric-filter" class="metric-filter" disabled>
+        <legend>Color by</legend>
+        <div class="metric-options">
+          <label><input type="radio" name="metric" value="total" checked> Total waitlist</label>
+          <label><input type="radio" name="metric" value="outOfState"> Out-of-state waitlist</label>
+          <label><input type="radio" name="metric" value="residentOutOfState"> Residents listed out of state</label>
         </div>
-        <div class="organ-filter">
-          <label for="organ-filter">Organ</label>
-          <select id="organ-filter" disabled>
-            <option>All Organs</option>
-          </select>
-        </div>
-      </header>
-      <div class="map-viewport">
-        <svg id="state-map" role="group" aria-label="Interactive map of transplant waitlist counts and center locations"
-          aria-describedby="map-instructions" tabindex="0"></svg>
-        <div class="map-controls" role="group" aria-label="Map zoom controls">
-          <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in" disabled>+</button>
-          <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
-          <button id="reset-view" type="button" disabled>Reset</button>
-        </div>
-        <div id="state-tooltip" class="state-tooltip" hidden></div>
-        <p id="map-error" role="status" hidden>The map could not load. Check that the waitlist CSV is available.</p>
-        <noscript><p>JavaScript is required to view the map.</p></noscript>
-      </div>
-      <footer class="map-footer">
-        <div class="legend" role="group" aria-label="Waitlist size legend">
-          <span>Waitlisted candidates</span>
-          <div class="legend-scale" aria-hidden="true"></div>
-          <div class="legend-labels">
-            <span>0</span>
-            <span id="legend-max"></span>
+      </fieldset>
+    </header>
+
+    <div class="map-area">
+      <div class="map-content">
+        <section class="map-panel" aria-labelledby="map-title">
+          <fieldset id="organ-filter" class="organ-filter" disabled>
+            <legend>Organ</legend>
+            <div id="organ-options" class="organ-options"></div>
+          </fieldset>
+          <div class="map-viewport">
+            <svg id="state-map" viewBox="0 0 1000 625" preserveAspectRatio="xMinYMid" role="group" aria-label="U.S. transplant waitlist map"
+              aria-describedby="map-description comparison-instructions">
+              <defs>
+                <pattern id="unavailable" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="6" height="6" fill="#eef0ef"></rect>
+                  <path d="M0,0 V6" stroke="#a7b3b3" stroke-width="2"></path>
+                </pattern>
+              </defs>
+            </svg>
+            <div id="state-tooltip" class="state-tooltip" aria-hidden="true" hidden></div>
+            <p id="map-status" role="status">Loading waitlist data…</p>
+            <noscript><p>JavaScript is required to view the map.</p></noscript>
           </div>
-          <span id="legend-missing" hidden>No data</span>
+        </section>
+
+        <div class="map-footer" role="group" aria-label="Map legend and sources" tabindex="0">
+          <div class="legend" role="group" aria-labelledby="legend-title">
+            <span id="legend-title">Candidates per 100,000 residents</span>
+            <div class="legend-scale" aria-hidden="true"></div>
+            <div class="legend-labels"><span id="legend-min">0</span><span id="legend-middle"></span><span id="legend-max"></span></div>
+          </div>
+          <span class="legend-missing">Data unavailable</span>
+          <div class="map-notes">
+            <p id="map-description"></p>
+            <p>Population estimates for July 2025. <a href="https://www.census.gov/data/datasets/time-series/demo/popest/2020s-state-total.html">U.S. Census Bureau</a></p>
+          </div>
         </div>
-        <span id="center-legend" hidden>Transplant center</span>
-        <span id="center-error" role="status" hidden>Transplant center locations could not load.</span>
-        <p id="map-instructions">Drag or use arrow keys to pan. Scroll, pinch, or use + and − to zoom.</p>
-      </footer>
-    </section>
-    <aside class="stats-panel" aria-label="Reserved for statistics"></aside>
+      </div>
+
+      <section class="comparison" aria-labelledby="comparison-title">
+        <header class="comparison-header">
+          <h2 id="comparison-title" tabindex="-1">Compare states</h2>
+          <p id="comparison-instructions">Hover or focus to preview. Click or press Enter to add or remove a state. Larger dots show longer center waitlists.</p>
+        </header>
+        <div id="comparison-cards" class="comparison-cards" role="group" aria-label="State comparison cards" tabindex="0" hidden></div>
+      </section>
+
+      <aside id="residence-panel" class="residence-panel" aria-labelledby="residence-title" tabindex="0" hidden>
+        <h2 id="residence-title">Patient residence</h2>
+        <p class="residence-organ"></p>
+        <p class="residence-note">Breakdowns are for centers in the saved states. Percentages use patients with known residence.</p>
+        <div class="residence-states"></div>
+      </aside>
+    </div>
+
   </main>
 </body>
 </html>
