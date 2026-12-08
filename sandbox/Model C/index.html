@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transplant Waitlist by State · Model C</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="map.css">
+  <script src="../../production/assets/d3.v7.min.js" defer></script>
+  <script src="../../production/assets/topojson.v1.min.js" defer></script>
+  <script src="../../production/assets/map-data.js" defer></script>
+  <script src="../../production/assets/puerto-rico.js" defer></script>
+  <script src="map.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="map-header">
+      <div class="map-heading">
+        <h1 id="map-title">Transplant Waitlist by State</h1>
+        <label class="theme-switch">
+          <input id="theme-toggle" type="checkbox" role="switch">
+          <span class="theme-track" aria-hidden="true"></span>
+          Dark mode
+        </label>
+      </div>
+      <fieldset id="metric-filter" class="metric-filter" disabled>
+        <legend>Color by</legend>
+        <div class="metric-options">
+          <label><input type="radio" name="metric" value="total" checked> Total waitlist</label>
+          <label><input type="radio" name="metric" value="outOfState"> Out-of-state waitlist</label>
+          <label><input type="radio" name="metric" value="residentOutOfState"> Residents listed out of state</label>
+        </div>
+      </fieldset>
+    </header>
+
+    <div class="map-area">
+      <div class="map-content">
+        <section class="map-panel" aria-labelledby="map-title">
+          <fieldset id="organ-filter" class="organ-filter" disabled>
+            <legend>Organ</legend>
+            <div id="organ-options" class="organ-options"></div>
+          </fieldset>
+          <div class="map-viewport">
+            <svg id="state-map" viewBox="0 0 1000 625" preserveAspectRatio="xMinYMid" role="group" aria-label="U.S. transplant waitlist map"
+              aria-describedby="map-description comparison-instructions">
+              <defs>
+                <pattern id="unavailable" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="6" height="6"></rect>
+                  <path d="M0,0 V6" stroke-width="2"></path>
+                </pattern>
+              </defs>
+            </svg>
+            <div id="state-tooltip" class="state-tooltip" aria-hidden="true" hidden></div>
+            <p id="map-status" role="status">Loading waitlist data…</p>
+            <noscript><p>JavaScript is required to view the map.</p></noscript>
+          </div>
+        </section>
+
+        <div class="map-footer">
+          <div class="legend" role="group" aria-labelledby="legend-title">
+            <span id="legend-title">Per 100,000 residents</span>
+            <div class="legend-scale" aria-hidden="true"></div>
+            <div class="legend-labels"><span id="legend-min">0</span><span id="legend-middle"></span><span id="legend-max"></span></div>
+            <span class="legend-missing">Data unavailable</span>
+          </div>
+          <div class="map-notes">
+            <div id="map-description"></div>
+            <p>July 2025 population · <a href="https://www.census.gov/data/datasets/time-series/demo/popest/2020s-state-total.html">U.S. Census Bureau</a></p>
+          </div>
+        </div>
+      </div>
+
+      <section class="comparison" aria-labelledby="comparison-title">
+        <header class="comparison-header">
+          <h2 id="comparison-title" tabindex="-1">Compare states</h2>
+          <p id="comparison-instructions">Hover to preview. Click or press Enter to compare. Larger dots show longer waitlists.</p>
+        </header>
+        <div id="comparison-cards" class="comparison-cards" role="group" aria-label="State comparison cards" tabindex="0" hidden></div>
+      </section>
+
+      <aside id="residence-panel" class="residence-panel" aria-labelledby="residence-title" tabindex="0">
+        <h2 id="residence-title">Patient residence</h2>
+        <div class="residence-placeholder">
+          <h3>No states selected</h3>
+          <p>Select a state on the map to see waitlists by transplant center.</p>
+        </div>
+        <div class="residence-details" hidden>
+          <p class="residence-organ"></p>
+          <p class="residence-note">Breakdowns are for centers in the saved states. Percentages use patients with known residence.</p>
+          <div class="residence-states"></div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+</body>
+</html>

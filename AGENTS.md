@@ -46,6 +46,10 @@ Users can preview a state and save up to four states for comparison. Comparison 
 
 Model B’s fourth map mode, **Donor state of residence**, shows cumulative donor counts per 100,000 home-state residents using the July 2025 population estimates. State tooltips include the raw donor count. The donor export combines all organs, so the organ filter is disabled in this mode. The map’s geography is the donor’s home state.
 
+### Model C prototype
+
+[Model C](sandbox/Model%20C/index.html) is based on the production map and shares its geography, population data, and organ icons. It keeps the production layout, organ filters, comparison cards, and residence sidebar. The header’s **Dark mode** switch starts from the browser’s system preference and remembers a manual choice on that browser. Both themes style the map, legends, controls, tooltips, comparison cards, and residence panel. In dark mode, brighter map colors show higher rates.
+
 ### Data and earlier work
 
 | Data or prototype | How it is used |
@@ -68,7 +72,7 @@ The December 3 commits added the production map, refined its controls and layout
 
 ## Run locally
 
-With Python 3 installed, start a local server from the repository root so both maps can load their shared CSV files.
+With Python 3 installed, start a local server from the repository root so the maps can load their shared CSV files.
 
 ```sh
 python -m http.server 8000
@@ -77,3 +81,4 @@ python -m http.server 8000
 - [Open the production map](http://localhost:8000/production/)
 - [Open Model A](http://localhost:8000/sandbox/Model%20A/)
 - [Open Model B](http://localhost:8000/sandbox/Model%20B/)
+- [Open Model C](http://localhost:8000/sandbox/Model%20C/)
