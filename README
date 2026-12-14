@@ -1,30 +1,14 @@
-TODO Change Notes:
-1. Clamp the color scale to make colors more constrasting by making 
-it mostly linear except for the top few which should behave more
-logmorpthically
-2. Make it so that if a user clicks on a selected state,
-it unselects it.
-3. Increase the number of comparable states (maybe give
-it its own scroll system in its own little window)
-4. Fix the page height so the overall page is no longer
-scrollable (it should all fit on one window without full page scroll)
-5. Maybe have the center number dots also be colored to help
-make the smaller states more visable (or maybe just make the smaller
-states have colored dots)
-6. Cut down on repesentation of uncommon organs (only display kidney
-liver, heart, lung. remove all fused categories overall since
-they are mostly edge cases)
-7. The map has way more space than needed. Shift it to the left and
-give more space to the side bar. Have the sidebar take the whole side
-rather than be covered up by the bottom space for the indiviual state maps
-8. For the sidebar waitlist data, ignore unassigned (its too rare to be worth
-displaying)
-9. For the sidebar waitlist data, display each center by order of patients.
-10. Figure out why sometimes when you click on a state a box forms around
-it rather than around the states outline
-11. POSSIBLY IMPORTANT! One of the questions we want to answer on top of
-where we should build infrastructure to acomodate for out of state patients
-is where are out of state patients coming from and where should
-we build more centers?
-12. Generally improve the UI to make it look less AI generated (we could
-look at other websites or look at UI packages and borrow from them directly)
+# Transplant Waitlist Atlas
+
+## Run locally
+
+1. Install Python 3 if you don't already have it.
+2. Open a terminal in the `Visual_Final` folder and run:
+
+   ```sh
+   python -m http.server 8000 --bind 127.0.0.1
+   ```
+
+3. [Open the production map](http://127.0.0.1:8000/production/) in your browser.
+
+Press `Ctrl+C` in the terminal to stop the server.
