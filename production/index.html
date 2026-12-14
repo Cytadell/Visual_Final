@@ -53,11 +53,13 @@
             <span id="legend-title">Per 100,000 residents</span>
             <div class="legend-scale" aria-hidden="true"></div>
             <div class="legend-labels"><span id="legend-min">0</span><span id="legend-middle"></span><span id="legend-max"></span></div>
-            <span class="legend-missing">Data unavailable</span>
           </div>
           <div class="map-notes">
             <div id="map-description"></div>
-            <p>July 2025 population · <a href="https://www.census.gov/data/datasets/time-series/demo/popest/2020s-state-total.html">U.S. Census Bureau</a></p>
+            <div class="map-note-details">
+              <span class="legend-missing">Data unavailable</span>
+              <p>July 2025 population · <a href="https://www.census.gov/data/datasets/time-series/demo/popest/2020s-state-total.html">U.S. Census Bureau</a></p>
+            </div>
           </div>
         </div>
       </div>
@@ -65,7 +67,7 @@
       <section class="comparison" aria-labelledby="comparison-title">
         <header class="comparison-header">
           <h2 id="comparison-title" tabindex="-1">Compare states</h2>
-          <p id="comparison-instructions">Hover to preview. Click or press Enter to compare. Larger dots show longer waitlists.</p>
+          <p id="comparison-instructions">Select states to compare. Larger dots show longer waitlists.</p>
         </header>
         <div id="comparison-cards" class="comparison-cards" role="group" aria-label="State comparison cards" tabindex="0" hidden></div>
       </section>

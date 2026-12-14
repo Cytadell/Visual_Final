@@ -20,7 +20,7 @@ body { margin: 0; overflow: clip; }
 
 .map-header,
 .map-footer {
-  padding: 0.85rem clamp(1rem, 3vw, 2.25rem);
+  padding: 0.4rem clamp(1rem, 3vw, 2.25rem);
   background: #fff;
 }
 
@@ -35,7 +35,7 @@ body { margin: 0; overflow: clip; }
 
 h1 {
   margin: 0;
-  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
   line-height: 1.15;
 }
 
@@ -72,7 +72,7 @@ input[type="radio"]:focus-visible { outline-offset: 3px; }
 .metric-filter label {
   display: inline-flex;
   margin: 0.2rem 0.2rem 0 0;
-  padding: 0.4rem 0.7rem;
+  padding: 0.28rem 0.6rem;
   border: 1px solid var(--border);
   border-radius: 0.35rem;
 }
@@ -85,7 +85,7 @@ label:has(input:checked) {
 }
 
 .map-area {
-  --comparison-height: clamp(12rem, 32dvh, 16rem);
+  --comparison-height: clamp(11rem, calc(26dvh + 0.5rem), 13.5rem);
   display: grid;
   grid-template: "map residence" minmax(0, 1fr) "comparison residence" var(--comparison-height) / minmax(0, 1fr) minmax(22rem, 36%);
 }
@@ -258,7 +258,6 @@ noscript p {
   display: inline-flex;
   gap: 0.4rem;
   align-items: center;
-  margin-top: 0.25rem;
 }
 
 .legend-missing::before {
@@ -273,6 +272,7 @@ noscript p {
 .map-notes { color: var(--muted); }
 .map-notes p { margin: 0; }
 .map-notes a { color: var(--accent); }
+.map-note-details { display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; margin-top: 0.2rem; }
 
 #map-description { display: grid; }
 
@@ -375,7 +375,7 @@ noscript p {
   grid-area: comparison;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  padding: 0.65rem clamp(1rem, 3vw, 2.25rem) 0.85rem;
+  padding: 0.4rem clamp(1rem, 3vw, 2.25rem);
   border-top: 1px solid var(--border);
 }
 
@@ -398,7 +398,7 @@ noscript p {
 }
 
 .comparison-cards[hidden] { display: none; }
-.comparison-cards:not(:empty) { margin-top: 0.5rem; }
+.comparison-cards:not(:empty) { margin-top: 0.3rem; }
 .comparison-cards:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 .state-card {
@@ -458,7 +458,7 @@ noscript p {
 .detail-map {
   display: block;
   width: 100%;
-  height: clamp(3rem, 11dvh, 7.5rem);
+  height: clamp(3rem, 8.5dvh, 5.5rem);
   background: #f4f8f7;
 }
 
